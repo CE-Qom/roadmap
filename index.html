@@ -4,7 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>راهنمای مسیر یادگیری | انجمن علمی مهندسی کامپیوتر</title>
-    
+
+    <!-- Favicon & App Icons -->
+    <link rel="icon" href="./favicon.ico" sizes="any">
+    <link rel="shortcut icon" type="image/x-icon" href="./favicon.ico">
+    <link rel="apple-touch-icon" href="./logo.png">
+
     <!-- جلوگیری از پرش تم پیش از رندر صفحه (Anti-FOUC) -->
     <script>
         (function () {
@@ -207,6 +212,11 @@
                 color: #000000 !important;
                 font-size: 10.5pt !important;
             }
+            html.dark .print-only,
+            html.dark .print-only * {
+                color: #0f172a !important;
+                border-color: #102a43 !important;
+            }
             html.dark .roadmap-card,
             html.dark .roadmap-card * {
                 background-color: transparent !important;
@@ -238,10 +248,13 @@
 
     <!-- هدر اختصاصی چاپ (فقط هنگام پرینت نمایش داده می‌شود) -->
     <div class="hidden print-only border-b-2 border-navy-900 pb-4 mb-6 pt-2 px-4">
-        <div class="flex justify-between items-center">
-            <div>
-                <h1 class="text-xl font-extrabold text-navy-900">نقشه راه تخصصی یادگیری مهندسی کامپیوتر</h1>
-                <p class="text-xs text-navy-600 mt-1">تهیه‌شده در سامانه راهنمای مسیر انجمن علمی مهندسی کامپیوتر</p>
+        <div class="flex justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <img src="./logo.png" onerror="this.onerror=null; this.src='./favicon.ico';" alt="لوگوی راهنمای مسیر یادگیری" class="w-14 h-14 object-contain shrink-0">
+                <div>
+                    <h1 class="text-xl font-extrabold text-navy-900">نقشه راه تخصصی یادگیری مهندسی کامپیوتر</h1>
+                    <p class="text-xs text-navy-600 mt-1">تهیه‌شده در سامانه راهنمای مسیر انجمن علمی مهندسی کامپیوتر</p>
+                </div>
             </div>
             <div class="text-left text-xs text-navy-800 space-y-0.5">
                 <p>گرایش انتخابی: <strong id="printTrackTitle">-</strong></p>
@@ -256,10 +269,10 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 
-                <!-- هویت انجمن علمی -->
+                <!-- هویت انجمن علمی + لوگو -->
                 <div class="flex items-center gap-3.5">
-                    <div class="w-11 h-11 rounded-xl bg-navy-800 dark:bg-navy-900 border border-navy-600/80 dark:border-navy-700 flex items-center justify-center shrink-0">
-                        <i data-lucide="compass" class="w-6 h-6 text-teal-300"></i>
+                    <div class="w-12 h-12 rounded-xl bg-white p-1 border border-navy-600/40 dark:border-navy-700 flex items-center justify-center shrink-0 overflow-hidden shadow-xs">
+                        <img src="./logo.png" onerror="this.onerror=null; this.src='./favicon.ico';" alt="لوگوی راهنمای مسیر یادگیری" class="w-full h-full object-contain">
                     </div>
                     <div>
                         <div class="flex items-center gap-2">
@@ -272,7 +285,7 @@
 
                 <!-- لینک‌های سریع ناوبری و دکمه دارک مود -->
                 <div class="flex items-center gap-2 self-end sm:self-auto">
-                    <button id="themeToggleBtn" onclick="toggleTheme()" type="button" aria-label="تغییر حالت روشن و تاریک" title="تغییر تم روشن / تاریک" class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-navy-800 hover:bg-navy-700 dark:bg-navy-900 dark:hover:bg-navy-800 text-amber-300 dark:text-amber-300 border border-navy-700 transition cursor-pointer">
+                    <button id="themeToggleBtn" onclick="toggleTheme()" type="button" aria-label="تغییر حالت روشن و تاریک" title="تغییر تم روشن / تاریک" class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-navy-800 hover:bg-navy-700 dark:bg-navy-900 dark:hover:bg-navy-800 text-amber-300 border border-navy-700 transition cursor-pointer">
                         <i data-lucide="moon" class="w-4 h-4 text-navy-100 block dark:hidden"></i>
                         <i data-lucide="sun" class="w-4 h-4 text-amber-300 hidden dark:block"></i>
                     </button>
@@ -500,10 +513,15 @@
 
     </main>
 
-    <!-- فوتر آکادمیک انجمن علمی -->
+    <!-- فوتر آکادمیک انجمن علمی + لوگو -->
     <footer class="bg-white dark:bg-navy-950/90 border-t border-slate-200/80 dark:border-navy-800 py-5 mt-12 no-print transition-colors">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-navy-400">
-            <p>تدوین‌شده توسط <strong class="text-navy-900 dark:text-white font-bold">انجمن علمی مهندسی کامپیوتر</strong> • منطبق بر سرفصل‌های مصوب وزارت علوم</p>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-navy-400">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-white p-0.5 border border-slate-200 dark:border-navy-700 flex items-center justify-center shrink-0 overflow-hidden">
+                    <img src="./logo.png" onerror="this.onerror=null; this.src='./favicon.ico';" alt="لوگوی راهنمای مسیر یادگیری" class="w-full h-full object-contain">
+                </div>
+                <p>تدوین‌شده توسط <strong class="text-navy-900 dark:text-white font-bold">انجمن علمی مهندسی کامپیوتر</strong> • منطبق بر سرفصل‌های مصوب وزارت علوم</p>
+            </div>
             <p>تیک‌های پیشرفت شما به‌صورت خودکار در مرورگر ذخیره می‌شوند.</p>
         </div>
     </footer>
