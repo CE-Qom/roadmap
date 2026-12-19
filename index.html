@@ -583,6 +583,26 @@
             }
         ];
 
+        const AGENTHON_LEVEL = {
+            id: 'agenthon',
+            title: 'آمادگی برای Agenthon',
+            subtitle: 'مسیر فشرده مسابقه ساخت ایجنت (۸ جلسه + MAF)',
+            description: 'منابع و دوره‌های دست‌اول با لینک مستقیم، دقیقاً هماهنگ با سرفصل‌های ۸ جلسه و معیارهای داوری (دقت، کیفیت، هزینه توکن و زمان اجرا).',
+            icon: 'trophy',
+            badge: 'ویژه مسابقه'
+        };
+
+        function getLevelsForTrack(trackId) {
+            return trackId === 'ai_agents' ? [...LEVELS_DATA, AGENTHON_LEVEL] : LEVELS_DATA;
+        }
+
+        function getActivePhases(track) {
+            if (track.id === 'ai_agents' && currentLevelId === 'agenthon' && track.agenthonPhases) {
+                return track.agenthonPhases;
+            }
+            return track.phases;
+        }
+
         const ROADMAP_DATABASE = {
             ai: {
                 id: 'ai',
@@ -720,6 +740,83 @@
                         projects: [
                             { id: 'agt_p5', title: 'راه‌اندازی سیستم ارزیابی خودکار (Eval Pipeline) برای مقایسه دقت، هزینه توکن و Latency بین دو نسخه ایجنت', level: 'رزومه‌ساز' },
                             { id: 'agt_p6', title: 'ساخت یک سامانه چندعاملی (Multi-Agent) کامل روی بستر Microsoft Agent Framework با داشبورد Trace', level: 'صنعتی' }
+                        ]
+                    }
+                ],
+                agenthonPhases: [
+                    {
+                        phaseNum: 1,
+                        title: 'فاز اول: مفاهیم پایه، معماری‌های عامل هوشمند و Tool Calling',
+                        duration: 'جلسات ۱، ۲ و ۵ • پایه‌گذاری معماری و ابزارها',
+                        goal: 'درک عمیق الگوهای طراحی (ReAct، Routing، Parallelization)، مکانیک Tool Calling و امنیت پروتکل MCP',
+                        courses: [
+                            { id: 'agth_c1', name: 'جلسه ۱ (۴ دی): از مدل زبانی تا عامل هوشمند (From LLM to Agents)', reason: 'مدرس: دکتر یدالله یعقوب‌زاده — تفاوت LLM خام، Workflow و Agent مستقل.' },
+                            { id: 'agth_c2', name: 'جلسه ۲ (۱۱ دی): فراخوانی ابزار، پروتکل MCP و ایمنی ابزارها', reason: 'مدرس: دکتر امیرمحمد صالح‌اوف — طراحی ابزارهای امن، Validation ورودی و استاندارد MCP.' },
+                            { id: 'agth_c3', name: 'جلسه ۵ (۲ بهمن): معماری‌های عامل هوشمند (Agentic Architectures)', reason: 'مدرس: دکتر نفیسه سجادی — انتخاب معماری بهینه برای کنترل هزینه توکن و زمان اجرا.' }
+                        ],
+                        skills: [
+                            { id: 'agth_s1', title: 'دوره AI Agents in LangGraph (درک گراف‌محور بودن ایجنت‌ها و کنترل چرخه‌ها)', resource: 'مشاهده دوره در DeepLearning.AI', url: 'https://learn.deeplearning.ai/courses/ai-agents-in-langgraph/lesson/qyrpc/introduction' },
+                            { id: 'agth_s2', title: 'دوره Functions, Tools and Agents with LangChain (مکانیک Tool Calling)', resource: 'مشاهده دوره در DeepLearning.AI', url: 'https://www.deeplearning.ai/courses/functions-tools-agents-langchain' },
+                            { id: 'agth_s3', title: 'مقاله و راهنمای رسمی Building effective agents (زمان استفاده از Workflow vs Agent)', resource: 'مطالعه مقاله رسمی Anthropic', url: 'https://www.anthropic.com/research/building-effective-agents' },
+                            { id: 'agth_s4', title: 'مستندات رسمی Model Context Protocol (پیاده‌سازی Server/Client و ایمنی ابزارها)', resource: 'مستندات رسمی MCP', url: 'https://modelcontextprotocol.io/' }
+                        ],
+                        projects: [
+                            { id: 'agth_p1', title: 'پیاده‌سازی Structured Outputs سخت‌گیرانه (Pydantic / JSON Schema) برای به صفر رساندن خطای پارس کردن', level: 'معیار دقت' },
+                            { id: 'agth_p2', title: 'ساخت یک MCP Server امن با اعتبارسنجی ورودی و هرس کردن Tool Output برای کاهش مصرف توکن', level: 'هزینه توکن' }
+                        ]
+                    },
+                    {
+                        phaseNum: 2,
+                        title: 'فاز دوم: مدیریت Context، حافظه و RAG بهینه',
+                        duration: 'جلسات ۳ و ۴ • گلوگاه اصلی هزینه توکن و دقت',
+                        goal: 'فشرده‌سازی حافظه نشست، طراحی حافظه ماندگار و پیاده‌سازی RAG دقیق با کمترین Latency',
+                        courses: [
+                            { id: 'agth_c4', name: 'جلسه ۳ (۱۸ دی): مدیریت زمینه و حافظه نشست (Context & Session Memory)', reason: 'مدرس: مهندس علی محمدی — جلوگیری از پر شدن Context و خلاصه‌سازی هوشمند تاریخچه چت.' },
+                            { id: 'agth_c5', name: 'جلسه ۴ (۲۵ دی): حافظه ماندگار، بازیابی دانش و RAG', reason: 'مدرس: مهندس علی محمدی — بازیابی دقیق دانش بدون فرستادن چانک‌های حجیم و پرهزینه به مدل.' }
+                        ],
+                        skills: [
+                            { id: 'agth_s5', title: 'دوره Building and Evaluating Advanced RAG (Sentence-Window & Auto-Merging)', resource: 'مشاهده دوره در DeepLearning.AI', url: 'https://www.deeplearning.ai/courses/building-evaluating-advanced-rag' },
+                            { id: 'agth_s6', title: 'دوره LLMs as Operating Systems: Agent Memory (حافظه نشست و ماندگار)', resource: 'مشاهده دوره در DeepLearning.AI', url: 'https://learn.deeplearning.ai/courses/llms-as-operating-systems-agent-memory/lesson/nfkqk/introduction' },
+                            { id: 'agth_s7', title: 'دوره Vector Databases: from Embeddings to Applications (سرعت بازیابی و اندیس‌گذاری)', resource: 'مشاهده دوره در DeepLearning.AI', url: 'https://www.deeplearning.ai/courses/vector-databases-embeddings-applications' }
+                        ],
+                        projects: [
+                            { id: 'agth_p3', title: 'پیاده‌سازی خلاصه‌سازی حافظه نشست (Summarization) و فعال‌سازی Prompt Caching', level: 'هزینه توکن' },
+                            { id: 'agth_p4', title: 'اضافه کردن لایه Cache (مثل Redis) روی کوئری‌های تکراری RAG برای کاهش زمان اجرا', level: 'زمان اجرا' }
+                        ]
+                    },
+                    {
+                        phaseNum: 3,
+                        title: 'فاز سوم: ردپاهای اجرا، ارزیابی و بهینه‌سازی',
+                        duration: 'جلسه ۶ • کلید برتری در داوری مسابقه',
+                        goal: 'ثبت Trace دقیق، کشف گلوگاه‌های زمانی و تست خودکار برای تضمین افزایش دقت بدون رشد هزینه',
+                        courses: [
+                            { id: 'agth_c6', name: 'جلسه ۶ (۹ بهمن): ردپاهای اجرا و ارزیابی عامل (Execution Traces & Evaluation)', reason: 'مدرس: دکتر ریحانه اخوان — اندازه‌گیری علمی دقت، کیفیت، مصرف توکن و Latency به جای حدس و گمان.' }
+                        ],
+                        skills: [
+                            { id: 'agth_s8', title: 'دوره Evaluating and Debugging Generative AI (رصد Traceها و یافتن Bottleneckها)', resource: 'مشاهده دوره در DeepLearning.AI', url: 'https://www.deeplearning.ai/courses/evaluating-debugging-generative-ai' },
+                            { id: 'agth_s9', title: 'دوره Automated Testing for LLMOps (ساخت پایپ‌لاین تست خودکار پرامپت و معماری)', resource: 'مشاهده دوره در DeepLearning.AI', url: 'https://www.deeplearning.ai/courses/automated-testing-llmops' }
+                        ],
+                        projects: [
+                            { id: 'agth_p5', title: 'ساخت Golden Dataset کوچک از سناریوهای تست و مقایسه عددی دقت و هزینه توکن بین نسخه‌های ایجنت', level: 'معیار دقت' },
+                            { id: 'agth_p6', title: 'تنظیم max_iterations منطقی و فعال‌سازی Parallel Tool Calling برای جلوگیری از حلقه‌های اضافه', level: 'زمان اجرا' }
+                        ]
+                    },
+                    {
+                        phaseNum: 4,
+                        title: 'فاز چهارم: فریم‌ورک مایکروسافت (MAF) و جمع‌بندی مسابقه',
+                        duration: 'جلسات ۷ و ۸ • پیاده‌سازی نهایی و استراتژی برد',
+                        goal: 'تسلط بر الگوهای Multi-Agent در اکوسیستم مایکروسافت (AutoGen / Semantic Kernel / MAF)',
+                        courses: [
+                            { id: 'agth_c7', name: 'جلسات ۷ و ۸ (۱۶ بهمن): فریم‌ورک مایکروسافت (Microsoft Agent Framework - MAF)', reason: 'مدرسین: دکتر مهدی جعفری سیاوشانی و دکتر آرمان ملک‌زاده — بخش اول و دوم در یک روز.' }
+                        ],
+                        skills: [
+                            { id: 'agth_s10', title: 'دوره AI Agentic Design Patterns with AutoGen (الگوهای Multi-Agent مایکروسافت)', resource: 'مشاهده دوره در DeepLearning.AI', url: 'https://www.deeplearning.ai/courses/ai-agentic-design-patterns-with-autogen' },
+                            { id: 'agth_s11', title: 'مستندات رسمی Semantic Kernel / Microsoft Agent Framework (پیاده‌سازی کد-محور ایجنت)', resource: 'مستندات رسمی Microsoft Learn (کد-محور)', url: 'https://learn.microsoft.com/en-us/semantic-kernel/' },
+                            { id: 'agth_s12', title: 'مسیر آموزشی Extend Microsoft 365 Copilot (آشنایی تکمیلی با اکوسیستم Copilot مایکروسافت)', resource: 'مسیر آموزشی Microsoft Learn', url: 'https://learn.microsoft.com/en-us/training/paths/build-foundation-extend-microsoft-365-copilot/' }
+                        ],
+                        projects: [
+                            { id: 'agth_p7', title: 'استفاده از مدل‌های Mini/Flash برای Routing و خلاصه‌سازی، و مدل قوی‌تر فقط برای استدلال نهایی در MAF', level: 'هزینه توکن' },
+                            { id: 'agth_p8', title: 'اجرای تست End-to-End روی سامانه Multi-Agent نهایی و بهینه‌سازی نهایی Traceها پیش از تحویل مسابقه', level: 'آمادگی نهایی' }
                         ]
                     }
                 ]
@@ -1178,7 +1275,8 @@
                     if (parsed.lastTrack && ROADMAP_DATABASE[parsed.lastTrack]) {
                         currentTrackId = parsed.lastTrack;
                     }
-                    if (parsed.lastLevel && LEVELS_DATA.some(l => l.id === parsed.lastLevel)) {
+                    const validLevels = getLevelsForTrack(currentTrackId);
+                    if (parsed.lastLevel && validLevels.some(l => l.id === parsed.lastLevel)) {
                         currentLevelId = parsed.lastLevel;
                     }
                 }
@@ -1246,33 +1344,47 @@
                 `;
             }).join('');
 
-            // 2. رندر ۳ سطح دانشجو
-            levelsGrid.innerHTML = LEVELS_DATA.map(lvl => {
+            // 2. رندر سطوح دانشجو (۳ سطح استاندارد + گزینه ویژه Agenthon فقط برای ai_agents)
+            const activeLevels = getLevelsForTrack(currentTrackId);
+            levelsGrid.className = activeLevels.length === 4
+                ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4'
+                : 'grid grid-cols-1 md:grid-cols-3 gap-4';
+
+            levelsGrid.innerHTML = activeLevels.map(lvl => {
                 const isSelected = lvl.id === currentLevelId;
+                const isAgenthon = lvl.id === 'agenthon';
                 return `
                     <button type="button" onclick="selectLevel('${lvl.id}')"
                         class="text-right p-4 rounded-2xl border transition-all duration-200 flex items-start gap-3.5 cursor-pointer ${
                             isSelected
-                                ? 'bg-teal-50/80 dark:bg-teal-950/50 border-teal-600 dark:border-teal-500 ring-2 ring-teal-500/20 shadow-xs'
-                                : 'bg-slate-50/60 dark:bg-navy-950/60 hover:bg-white dark:hover:bg-navy-800/70 border-slate-200/90 dark:border-navy-800 hover:border-slate-300 dark:hover:border-navy-600'
+                                ? (isAgenthon
+                                    ? 'bg-amber-50/90 dark:bg-amber-950/40 border-amber-500 dark:border-amber-500 ring-2 ring-amber-500/25 shadow-xs'
+                                    : 'bg-teal-50/80 dark:bg-teal-950/50 border-teal-600 dark:border-teal-500 ring-2 ring-teal-500/20 shadow-xs')
+                                : (isAgenthon
+                                    ? 'bg-amber-50/30 dark:bg-amber-950/15 hover:bg-amber-50/70 dark:hover:bg-amber-950/30 border-amber-200/90 dark:border-amber-800/60 hover:border-amber-400 dark:hover:border-amber-600'
+                                    : 'bg-slate-50/60 dark:bg-navy-950/60 hover:bg-white dark:hover:bg-navy-800/70 border-slate-200/90 dark:border-navy-800 hover:border-slate-300 dark:hover:border-navy-600')
                         }">
                         <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 mt-0.5 ${
                             isSelected
-                                ? 'bg-teal-700 dark:bg-teal-600 text-white'
-                                : 'bg-white dark:bg-navy-900 text-navy-700 dark:text-navy-200 border border-slate-200 dark:border-navy-700'
+                                ? (isAgenthon ? 'bg-amber-600 dark:bg-amber-500 text-white' : 'bg-teal-700 dark:bg-teal-600 text-white')
+                                : (isAgenthon
+                                    ? 'bg-white dark:bg-navy-900 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800/70'
+                                    : 'bg-white dark:bg-navy-900 text-navy-700 dark:text-navy-200 border border-slate-200 dark:border-navy-700')
                         }">
                             <i data-lucide="${lvl.icon}" class="w-5 h-5"></i>
                         </div>
                         <div class="flex-1 min-w-0">
                             <div class="flex items-center justify-between gap-2">
                                 <h4 class="font-bold text-sm text-navy-900 dark:text-white">${lvl.title}</h4>
-                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md shrink-0 ${
                                     isSelected
-                                        ? 'bg-teal-700 dark:bg-teal-600 text-white'
-                                        : 'bg-slate-200/70 dark:bg-navy-800 text-slate-600 dark:text-navy-300'
+                                        ? (isAgenthon ? 'bg-amber-600 dark:bg-amber-500 text-white' : 'bg-teal-700 dark:bg-teal-600 text-white')
+                                        : (isAgenthon
+                                            ? 'bg-amber-100/90 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300'
+                                            : 'bg-slate-200/70 dark:bg-navy-800 text-slate-600 dark:text-navy-300')
                                 }">${lvl.badge}</span>
                             </div>
-                            <p class="text-[11px] font-semibold text-teal-800 dark:text-teal-300 mt-0.5">${lvl.subtitle}</p>
+                            <p class="text-[11px] font-semibold mt-0.5 ${isAgenthon ? 'text-amber-700 dark:text-amber-300' : 'text-teal-800 dark:text-teal-300'}">${lvl.subtitle}</p>
                             <p class="text-[11px] text-slate-600 dark:text-navy-300 mt-1.5 leading-relaxed">${lvl.description}</p>
                         </div>
                     </button>
@@ -1286,6 +1398,10 @@
 
         function selectTrack(trackId) {
             currentTrackId = trackId;
+            const validLevels = getLevelsForTrack(currentTrackId);
+            if (!validLevels.some(l => l.id === currentLevelId)) {
+                currentLevelId = 'beginner';
+            }
             saveProgressToStorage();
             renderWizardCards();
             renderRoadmap();
@@ -1321,13 +1437,22 @@
          */
         function renderRoadmap() {
             const track = ROADMAP_DATABASE[currentTrackId];
-            const level = LEVELS_DATA.find(l => l.id === currentLevelId);
+            const activeLevels = getLevelsForTrack(currentTrackId);
+            const level = activeLevels.find(l => l.id === currentLevelId) || LEVELS_DATA[0];
+            const isAgenthonMode = currentTrackId === 'ai_agents' && currentLevelId === 'agenthon';
+            const activePhases = getActivePhases(track);
 
             // به‌روزرسانی هدر نقشه راه و هدر چاپی
-            document.getElementById('roadmapMainTitle').textContent = `مسیر ${track.title}`;
-            document.getElementById('roadmapSummaryDesc').textContent = track.summary;
-            document.getElementById('roadmapLevelBadge').textContent = `سطح: ${level.title}`;
-            document.getElementById('roadmapTrackIconBox').innerHTML = `<i data-lucide="${track.icon}" class="w-6 h-6"></i>`;
+            document.getElementById('roadmapMainTitle').textContent = isAgenthonMode
+                ? 'مسیر ویژه آمادگی برای Agenthon'
+                : `مسیر ${track.title}`;
+            document.getElementById('roadmapSummaryDesc').textContent = isAgenthonMode
+                ? 'نقشه راه عملیاتی و لینک‌دار برای کسب رتبه در مسابقه ساخت ایجنت؛ هماهنگ با ۸ جلسه آموزشی و معیارهای داوری (دقت، کیفیت، هزینه توکن و زمان اجرا).'
+                : track.summary;
+            document.getElementById('roadmapLevelBadge').textContent = isAgenthonMode
+                ? 'حالت ویژه: آمادگی مسابقه Agenthon'
+                : `سطح: ${level.title}`;
+            document.getElementById('roadmapTrackIconBox').innerHTML = `<i data-lucide="${isAgenthonMode ? 'trophy' : track.icon}" class="w-6 h-6"></i>`;
 
             document.getElementById('printTrackTitle').textContent = track.title;
             document.getElementById('printLevelTitle').textContent = level.title;
@@ -1343,6 +1468,9 @@
             } else if (currentLevelId === 'advanced') {
                 adaptBanner.classList.remove('hidden');
                 adaptText.innerHTML = `<strong class="dark:text-white">شخصی‌سازی برای سطح «پیشرفته»:</strong> فازهای اول و دوم به‌عنوان پیش‌نیازهای گذرانده‌شده در حالت فشرده قرار گرفته‌اند و تمرکز اصلی نقشه راه روی <strong class="dark:text-teal-300">فاز سوم (معماری پیشرفته، مقیاس‌پذیری و ورود به بازار کار)</strong> تنظیم شده است.`;
+            } else if (isAgenthonMode) {
+                adaptBanner.classList.remove('hidden');
+                adaptText.innerHTML = `<strong class="dark:text-white">حالت ویژه «آمادگی برای Agenthon»:</strong> تمامی دوره‌ها و منابع زیر با <strong class="dark:text-teal-300">لینک مستقیم</strong> و هماهنگ با ۸ جلسه آموزشی و معیارهای داوری (دقت، کیفیت، هزینه توکن و زمان اجرا) چیده شده‌اند. استراتژی پیشنهادی: مفاهیم را از دوره‌های زیر بگیرید و تمرین‌ها را از همان ابتدا روی <strong>Microsoft Agent Framework (MAF)</strong> پیاده‌سازی کنید.`;
             }
 
             // دریافت مقادیر جستجو و فیلتر دسته‌بندی
@@ -1352,7 +1480,7 @@
             const timelineContainer = document.getElementById('timelineContainer');
             let renderedPhasesCount = 0;
 
-            timelineContainer.innerHTML = track.phases.map(phase => {
+            timelineContainer.innerHTML = activePhases.map(phase => {
                 // تشخیص اینکه آیا این فاز برای سطح انتخابی دانشجو "فشرده/مروری" محسوب می‌شود یا "تمرکز اصلی"
                 const isCondensedPhase =
                     (currentLevelId === 'intermediate' && phase.phaseNum === 1) ||
@@ -1458,8 +1586,8 @@
                                                     <i data-lucide="graduation-cap" class="w-4 h-4"></i>
                                                 </span>
                                                 <div>
-                                                    <h4 class="text-xs sm:text-sm font-bold">درس‌های مرتبط دانشکده</h4>
-                                                    <span class="text-[10px] text-navy-600 dark:text-navy-300 block">چارت مهندسی کامپیوتر</span>
+                                                    <h4 class="text-xs sm:text-sm font-bold">${isAgenthonMode ? 'جلسات مرتبط مسابقه' : 'درس‌های مرتبط دانشکده'}</h4>
+                                                    <span class="text-[10px] text-navy-600 dark:text-navy-300 block">${isAgenthonMode ? 'سرفصل ۸ جلسه آموزشی' : 'چارت مهندسی کامپیوتر'}</span>
                                                 </div>
                                             </div>
 
@@ -1520,10 +1648,17 @@
                                                                     <span class="text-xs font-bold block transition-colors ${checked ? 'line-through text-slate-400 dark:text-navy-500' : 'text-navy-900 dark:text-slate-100'}">
                                                                         ${skill.title}
                                                                     </span>
-                                                                    <div class="mt-1.5 inline-flex items-center gap-1 text-[10px] font-medium text-teal-800 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/80 px-2 py-0.5 rounded-md border border-teal-100 dark:border-teal-800/70">
-                                                                        <i data-lucide="bookmark" class="w-3 h-3 shrink-0"></i>
-                                                                        <span>${skill.resource}</span>
-                                                                    </div>
+                                                                    ${skill.url ? `
+                                                                        <a href="${skill.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="mt-1.5 inline-flex items-center gap-1 text-[10px] font-semibold text-teal-800 dark:text-teal-200 bg-teal-50 dark:bg-teal-950/90 hover:bg-teal-100 dark:hover:bg-teal-900/90 px-2.5 py-1 rounded-md border border-teal-200 dark:border-teal-700/80 transition underline-offset-2 hover:underline">
+                                                                            <i data-lucide="external-link" class="w-3 h-3 shrink-0"></i>
+                                                                            <span>${skill.resource}</span>
+                                                                        </a>
+                                                                    ` : `
+                                                                        <div class="mt-1.5 inline-flex items-center gap-1 text-[10px] font-medium text-teal-800 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/80 px-2 py-0.5 rounded-md border border-teal-100 dark:border-teal-800/70">
+                                                                            <i data-lucide="bookmark" class="w-3 h-3 shrink-0"></i>
+                                                                            <span>${skill.resource}</span>
+                                                                        </div>
+                                                                    `}
                                                                 </div>
                                                             </label>
                                                         </li>
@@ -1543,8 +1678,8 @@
                                                     <i data-lucide="code-2" class="w-4 h-4"></i>
                                                 </span>
                                                 <div>
-                                                    <h4 class="text-xs sm:text-sm font-bold">پروژه‌های پیشنهادی عملی</h4>
-                                                    <span class="text-[10px] text-emerald-700 dark:text-emerald-400 block">ایده‌های رزومه‌ساز برای گیت‌هاب</span>
+                                                    <h4 class="text-xs sm:text-sm font-bold">${isAgenthonMode ? 'تمرین‌های عملی و نکات داوری' : 'پروژه‌های پیشنهادی عملی'}</h4>
+                                                    <span class="text-[10px] text-emerald-700 dark:text-emerald-400 block">${isAgenthonMode ? 'بهینه‌سازی دقت، توکن و زمان اجرا' : 'ایده‌های رزومه‌ساز برای گیت‌هاب'}</span>
                                                 </div>
                                             </div>
 
@@ -1615,7 +1750,7 @@
         function updateOverallProgressUI() {
             const track = ROADMAP_DATABASE[currentTrackId];
             const allIds = [];
-            track.phases.forEach(p => {
+            getActivePhases(track).forEach(p => {
                 p.courses.forEach(c => allIds.push(c.id));
                 p.skills.forEach(s => allIds.push(s.id));
                 p.projects.forEach(pr => allIds.push(pr.id));
@@ -1633,7 +1768,7 @@
 
         function resetTrackProgress() {
             const track = ROADMAP_DATABASE[currentTrackId];
-            track.phases.forEach(p => {
+            getActivePhases(track).forEach(p => {
                 p.courses.forEach(c => delete completedItems[c.id]);
                 p.skills.forEach(s => delete completedItems[s.id]);
                 p.projects.forEach(pr => delete completedItems[pr.id]);
