@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>راهنمای مسیر یادگیری | انجمن علمی مهندسی کامپیوتر</title>
+
+    <!-- Favicon & App Icons -->
+    <link rel="icon" href="./favicon.ico" sizes="any">
+    <link rel="shortcut icon" type="image/x-icon" href="./favicon.ico">
+    <link rel="apple-touch-icon" href="./logo.png">
+
+    <!-- جلوگیری از پرش تم پیش از رندر صفحه (Anti-FOUC) -->
+    <script>
+        (function () {
+            try {
+                const savedTheme = localStorage.getItem('ce_learning_path_theme');
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (e) {}
+        })();
+    </script>
+
+    <!-- Google Fonts: Vazirmatn -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            50: '#f0f4f8',
+                            100: '#d9e2ec',
+                            200: '#bcccdc',
+                            300: '#9fb3c8',
+                            400: '#829ab1',
+                            500: '#627d98',
+                            600: '#486581',
+                            700: '#334e68',
+                            800: '#243b53',
+                            900: '#102a43',
+                            950: '#0a1c2e',
+                        },
+                        brandTeal: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                        },
+                        brandEmerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            600: '#059669',
+                            700: '#047857',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 24px -2px rgba(16, 42, 67, 0.05)',
+                        'card': '0 2px 12px -1px rgba(16, 42, 67, 0.04)',
+                        'selected': '0 10px 25px -5px rgba(16, 42, 67, 0.12)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* بافت مینیمال و مات پس‌زمینه استخوانی */
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #f8fafc;
+            background-image: radial-gradient(#cbd5e1 0.65px, transparent 0.65px);
+            background-size: 22px 22px;
+            color: #102a43;
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        /* پس‌زمینه حالت تاریک */
+        html.dark body {
+            background-color: #071320;
+            background-image: radial-gradient(#1e3a57 0.7px, transparent 0.7px);
+            color: #e2e8f0;
+        }
+
+        .persian-num {
+            font-feature-settings: "ss01";
+        }
+
+        /* اسکرول‌بار تمیز */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 6px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+
+        html.dark ::-webkit-scrollbar-track {
+            background: #0a1c2e;
+        }
+        html.dark ::-webkit-scrollbar-thumb {
+            background: #334e68;
+        }
+        html.dark ::-webkit-scrollbar-thumb:hover {
+            background: #486581;
+        }
+
+        /* انیمیشن نرم ظهور المان‌ها */
+        @keyframes slideUpFade {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-reveal {
+            animation: slideUpFade 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* استایل خط عمودی تایم‌لاین */
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            top: 2.25rem;
+            bottom: -1.5rem;
+            right: 1.15rem;
+            width: 2px;
+            background: linear-gradient(to bottom, #102a43 0%, #9fb3c8 70%, #e2e8f0 100%);
+            z-index: 0;
+        }
+        html.dark .timeline-line::before {
+            background: linear-gradient(to bottom, #14b8a6 0%, #334e68 70%, #102a43 100%);
+        }
+        .timeline-item:last-child .timeline-line::before {
+            display: none;
+        }
+
+        /* چک‌باکس سفارشی تمیز */
+        .custom-checkbox {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 1.2rem;
+            height: 1.2rem;
+            border: 2px solid #9fb3c8;
+            border-radius: 0.375rem;
+            background-color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            flex-shrink: 0;
+        }
+        html.dark .custom-checkbox {
+            border-color: #486581;
+            background-color: #0a1c2e;
+        }
+        .custom-checkbox:hover {
+            border-color: #102a43;
+        }
+        html.dark .custom-checkbox:hover {
+            border-color: #2dd4bf;
+        }
+        .custom-checkbox:checked,
+        html.dark .custom-checkbox:checked {
+            background-color: #059669;
+            border-color: #059669;
+        }
+        .custom-checkbox:checked::after {
+            content: '';
+            width: 0.35rem;
+            height: 0.65rem;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg) translate(-1px, -1px);
+        }
+
+        /* تنظیمات اختصاصی چاپ و خروجی PDF (همیشه با ظاهر روشن و خوانا) */
+        @media print {
+            html.dark body,
+            body {
+                background: #ffffff !important;
+                background-image: none !important;
+                color: #000000 !important;
+                font-size: 10.5pt !important;
+            }
+            html.dark .print-only,
+            html.dark .print-only * {
+                color: #0f172a !important;
+                border-color: #102a43 !important;
+            }
+            html.dark .roadmap-card,
+            html.dark .roadmap-card * {
+                background-color: transparent !important;
+                color: #0f172a !important;
+                border-color: #cbd5e1 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .shadow-soft, .shadow-card, .shadow-selected {
+                box-shadow: none !important;
+            }
+            .roadmap-card {
+                break-inside: avoid;
+                border: 1px solid #cbd5e1 !important;
+                margin-bottom: 16px !important;
+                background: #ffffff !important;
+            }
+            .timeline-line::before {
+                background: #94a3b8 !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col persian-num">
+
+    <!-- هدر اختصاصی چاپ (فقط هنگام پرینت نمایش داده می‌شود) -->
+    <div class="hidden print-only border-b-2 border-navy-900 pb-4 mb-6 pt-2 px-4">
+        <div class="flex justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <img src="./logo.png" onerror="this.onerror=null; this.src='./favicon.ico';" alt="لوگوی راهنمای مسیر یادگیری" class="w-14 h-14 object-contain shrink-0">
+                <div>
+                    <h1 class="text-xl font-extrabold text-navy-900">نقشه راه تخصصی یادگیری مهندسی کامپیوتر</h1>
+                    <p class="text-xs text-navy-600 mt-1">تهیه‌شده در سامانه راهنمای مسیر انجمن علمی مهندسی کامپیوتر</p>
+                </div>
+            </div>
+            <div class="text-left text-xs text-navy-800 space-y-0.5">
+                <p>گرایش انتخابی: <strong id="printTrackTitle">-</strong></p>
+                <p>سطح دانشجو: <strong id="printLevelTitle">-</strong></p>
+                <p>میزان پیشرفت ثبت‌شده: <strong id="printProgressText">۰٪</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- هدر اصلی آکادمیک -->
+    <header class="bg-navy-900 dark:bg-navy-950/95 dark:backdrop-blur-md text-white border-b border-navy-800 dark:border-navy-800/80 sticky top-0 z-30 shadow-sm no-print transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                
+                <!-- هویت انجمن علمی + لوگو -->
+                <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-xl bg-white p-1 border border-navy-600/40 dark:border-navy-700 flex items-center justify-center shrink-0 overflow-hidden shadow-xs">
+                        <img src="./logo.png" onerror="this.onerror=null; this.src='./favicon.ico';" alt="لوگوی راهنمای مسیر یادگیری" class="w-full h-full object-contain">
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">راهنمای مسیر یادگیری</h1>
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold bg-teal-950 text-teal-200 border border-teal-700/60">Learning Path Finder</span>
+                        </div>
+                        <p class="text-xs text-navy-200 dark:text-navy-300 mt-0.5">انجمن علمی مهندسی کامپیوتر • ویژه دانشجویان و ورودی‌های جدید</p>
+                    </div>
+                </div>
+
+                <!-- لینک‌های سریع ناوبری و دکمه دارک مود -->
+                <div class="flex items-center gap-2 self-end sm:self-auto">
+                    <button id="themeToggleBtn" onclick="toggleTheme()" type="button" aria-label="تغییر حالت روشن و تاریک" title="تغییر تم روشن / تاریک" class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-navy-800 hover:bg-navy-700 dark:bg-navy-900 dark:hover:bg-navy-800 text-amber-300 border border-navy-700 transition cursor-pointer">
+                        <i data-lucide="moon" class="w-4 h-4 text-navy-100 block dark:hidden"></i>
+                        <i data-lucide="sun" class="w-4 h-4 text-amber-300 hidden dark:block"></i>
+                    </button>
+                    <a href="#wizardSection" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 dark:bg-navy-900 dark:hover:bg-navy-800 text-navy-100 text-xs font-medium border border-navy-700 transition">
+                        <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-teal-300"></i>
+                        <span>تنظیم مسیر</span>
+                    </a>
+                    <button onclick="scrollToRoadmap()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold transition shadow-xs cursor-pointer">
+                        <i data-lucide="map" class="w-3.5 h-3.5"></i>
+                        <span>مشاهده نقشه راه</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- بخش معرفی کوتاه (Hero Academic Banner) -->
+    <section class="bg-white dark:bg-navy-900/70 border-b border-slate-200/80 dark:border-navy-800 no-print transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-8 space-y-3">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy-50 dark:bg-navy-800/90 border border-navy-100 dark:border-navy-700 text-navy-800 dark:text-teal-200 text-xs font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-teal-600 dark:bg-teal-400"></span>
+                        <span>نقشه راه تلفیقی چارت دانشگاهی و مهارت‌های بازار کار</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-black text-navy-900 dark:text-white leading-snug">
+                        از کلاس‌های دانشکده تا تسلط تخصصی؛ مسیر خود را هوشمندانه بسازید!
+                    </h2>
+                    <p class="text-sm sm:text-base text-slate-600 dark:text-navy-200 leading-relaxed max-w-3xl">
+                        بسیاری از دانشجویان مهندسی کامپیوتر، به‌ویژه ورودی‌های جدید، نمی‌دانند دروس تئوری دانشگاه دقیقاً در کدام شاخه صنعتی کاربرد دارند. حوزه مورد علاقه و سطح فعلی خود را انتخاب کنید تا نقشه راه گام‌به‌گام شامل <strong class="dark:text-white">دروس مرتبط دانشکده</strong>، <strong class="dark:text-white">منابع استاندارد</strong> و <strong class="dark:text-white">پروژه‌های رزومه‌ساز</strong> برای شما ساخته شود.
+                    </p>
+                </div>
+
+                <!-- باکس راهنمای سریع -->
+                <div class="lg:col-span-4 bg-slate-50 dark:bg-navy-950/75 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-navy-800 space-y-3">
+                    <h3 class="text-xs font-bold text-navy-900 dark:text-white flex items-center gap-1.5">
+                        <i data-lucide="info" class="w-4 h-4 text-teal-600 dark:text-teal-400"></i>
+                        <span>این سامانه چگونه به شما کمک می‌کند؟</span>
+                    </h3>
+                    <ul class="space-y-2 text-xs text-slate-600 dark:text-navy-200">
+                        <li class="flex items-start gap-2">
+                            <span class="w-4 h-4 rounded-full bg-navy-900 dark:bg-teal-600 text-white text-[10px] flex items-center justify-center shrink-0 mt-0.5">۱</span>
+                            <span>پیوند دادن دروس چارت مهندسی کامپیوتر به مهارت‌های واقعی</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="w-4 h-4 rounded-full bg-navy-900 dark:bg-teal-600 text-white text-[10px] flex items-center justify-center shrink-0 mt-0.5">۲</span>
+                            <span>شخصی‌سازی مراحل بر اساس سطح دانش فعلی شما</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="w-4 h-4 rounded-full bg-navy-900 dark:bg-teal-600 text-white text-[10px] flex items-center justify-center shrink-0 mt-0.5">۳</span>
+                            <span>ثبت خودکار پیشرفت یادگیری و خروجی چاپی تمیز</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- محتوای اصلی -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+        <!-- ===================================================================== -->
+        <!-- بخش اول: ویزارد تعاملی دو مرحله‌ای انتخاب گرایش و سطح                   -->
+        <!-- ===================================================================== -->
+        <section id="wizardSection" class="bg-white dark:bg-navy-900/80 rounded-3xl p-5 sm:p-8 shadow-soft border border-slate-200/80 dark:border-navy-800 space-y-8 no-print transition-colors">
+            
+            <!-- گام ۱: انتخاب گرایش و حوزه تخصصی -->
+            <div class="space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-navy-800 pb-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-lg bg-navy-900 dark:bg-teal-600 text-white text-xs font-bold flex items-center justify-center">گام ۱</span>
+                        <div>
+                            <h3 class="text-base sm:text-lg font-bold text-navy-900 dark:text-white">گرایش و حوزه تخصصی مورد علاقه خود را انتخاب کنید</h3>
+                            <p class="text-xs text-slate-500 dark:text-navy-300">روی یکی از ۸ شاخه اصلی مهندسی کامپیوتر کلیک کنید</p>
+                        </div>
+                    </div>
+                    <span id="selectedTrackBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-950/80 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800">
+                        هوش مصنوعی و یادگیری ماشین
+                    </span>
+                </div>
+
+                <!-- گرید کارت‌های گرایش‌ها (۸ گرایش) -->
+                <div id="tracksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    <!-- کارت‌ها توسط جاوااسکریپت رندر می‌شوند -->
+                </div>
+            </div>
+
+            <!-- گام ۲: انتخاب سطح فعلی دانشجو -->
+            <div class="space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-navy-800 pb-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-lg bg-teal-700 dark:bg-teal-600 text-white text-xs font-bold flex items-center justify-center">گام ۲</span>
+                        <div>
+                            <h3 class="text-base sm:text-lg font-bold text-navy-900 dark:text-white">سطح فعلی دانش و تجربه شما چقدر است؟</h3>
+                            <p class="text-xs text-slate-500 dark:text-navy-300">نقشه راه بر اساس سطح شما تنظیم می‌شود (مباحث تکراری برای سطوح بالاتر خلاصه می‌شوند)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- کارت‌های انتخاب سطح (۳ سطح) -->
+                <div id="levelsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- کارت‌های سطح توسط جاوااسکریپت رندر می‌شوند -->
+                </div>
+            </div>
+
+            <!-- دکمه فراخوان (CTA) ساخت نقشه راه -->
+            <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-100 dark:border-navy-800">
+                <p class="text-xs text-slate-500 dark:text-navy-300 flex items-center gap-1.5">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0"></i>
+                    <span>تغییرات به‌صورت آنی اعمال می‌شوند؛ با زدن دکمه مقابل مستقیماً به نقشه راه شخصی هدایت می‌شوید.</span>
+                </p>
+                <button onclick="generateAndScrollToRoadmap()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-navy-900 hover:bg-navy-800 active:bg-navy-950 dark:bg-teal-600 dark:hover:bg-teal-500 dark:active:bg-teal-700 text-white font-bold text-sm px-6 py-3.5 rounded-2xl shadow-md hover:shadow-lg transition-all cursor-pointer">
+                    <i data-lucide="route" class="w-4 h-4 text-teal-300 dark:text-white"></i>
+                    <span>ساخت نقشه راه شخصی</span>
+                    <i data-lucide="arrow-down" class="w-4 h-4 mr-1"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- بخش دوم: داشبورد نقشه راه شخصی‌سازی‌شده و تایم‌لاین عمودی              -->
+        <!-- ===================================================================== -->
+        <section id="roadmapOutputSection" class="space-y-6 scroll-mt-24">
+            
+            <!-- هدر نقشه راه + نوار درصد پیشرفت زنده + جستجو و چاپ -->
+            <div class="bg-white dark:bg-navy-900/80 rounded-3xl p-5 sm:p-6 shadow-soft border border-slate-200/80 dark:border-navy-800 space-y-5 transition-colors">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                    
+                    <!-- عنوان مسیر انتخابی -->
+                    <div class="flex items-start gap-3.5">
+                        <div id="roadmapTrackIconBox" class="w-12 h-12 rounded-2xl bg-navy-900 dark:bg-navy-800 border border-transparent dark:border-navy-700 text-teal-300 flex items-center justify-center shrink-0 shadow-xs">
+                            <!-- آیکون داینامیک -->
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-xs font-bold text-teal-700 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/80 border border-teal-200 dark:border-teal-800 px-2.5 py-0.5 rounded-md">نقشه راه اختصاصی شما</span>
+                                <span id="roadmapLevelBadge" class="text-xs font-semibold text-navy-700 dark:text-navy-200 bg-navy-50 dark:bg-navy-800 border border-navy-200 dark:border-navy-700 px-2.5 py-0.5 rounded-md">سطح: تازه‌وارد</span>
+                            </div>
+                            <h2 id="roadmapMainTitle" class="text-xl sm:text-2xl font-black text-navy-900 dark:text-white mt-1.5">
+                                مسیر هوش مصنوعی و یادگیری ماشین
+                            </h2>
+                            <p id="roadmapSummaryDesc" class="text-xs sm:text-sm text-slate-600 dark:text-navy-200 mt-1 leading-relaxed">
+                                <!-- توضیح خلاصه مسیر -->
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- دکمه‌های عملیاتی نقشه راه -->
+                    <div class="flex flex-wrap items-center gap-2 shrink-0 no-print">
+                        <button onclick="resetTrackProgress()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-navy-200 hover:text-rose-700 dark:hover:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/50 border border-slate-200 dark:border-navy-700 dark:hover:border-rose-800 transition cursor-pointer" title="پاک کردن تیک‌های پیشرفت این مسیر">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                            <span>بازنشانی پیشرفت</span>
+                        </button>
+                        <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-teal-700 hover:bg-teal-600 dark:bg-teal-600 dark:hover:bg-teal-500 text-white shadow-xs transition cursor-pointer">
+                            <i data-lucide="printer" class="w-4 h-4"></i>
+                            <span>چاپ / دانلود PDF</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- نوار پیشرفت زنده (Live Progress Bar) + ابزار جستجو و فیلتر -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-4 border-t border-slate-100 dark:border-navy-800 items-center">
+                    
+                    <!-- نوار پیشرفت -->
+                    <div class="lg:col-span-7 space-y-2">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="font-bold text-navy-900 dark:text-white flex items-center gap-1.5">
+                                <i data-lucide="check-square" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
+                                <span>پیشرفت شما در این نقشه راه:</span>
+                            </span>
+                            <div class="flex items-center gap-2">
+                                <span id="progressCountText" class="text-slate-500 dark:text-navy-300 font-medium">۰ از ۰ مورد تکمیل شده</span>
+                                <span id="progressPercentText" class="font-extrabold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800 px-2 py-0.5 rounded-md">۰٪</span>
+                            </div>
+                        </div>
+                        <div class="w-full h-3 bg-slate-100 dark:bg-navy-950 rounded-full overflow-hidden border border-slate-200/70 dark:border-navy-800">
+                            <div id="roadmapProgressBar" class="h-full bg-gradient-to-l from-emerald-500 to-teal-600 dark:from-emerald-400 dark:to-teal-500 transition-all duration-500 rounded-full" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- نوار جستجو و فیلتر سریع روی کارت‌ها -->
+                    <div class="lg:col-span-5 flex flex-col sm:flex-row gap-2 no-print">
+                        <div class="relative flex-1">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 dark:text-navy-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            <input type="text" id="roadmapSearchInput" oninput="handleSearchFilter()" placeholder="جستجو در دروس، ابزارها یا پروژه‌ها..." class="w-full pr-9 pl-3 py-2 rounded-xl border border-slate-300 dark:border-navy-700 focus:border-navy-700 dark:focus:border-teal-500 focus:ring-2 focus:ring-navy-100 dark:focus:ring-teal-900/50 outline-none text-xs transition bg-slate-50/60 dark:bg-navy-950/80 focus:bg-white dark:focus:bg-navy-950 text-navy-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-navy-400">
+                        </div>
+                        <select id="roadmapCategoryFilter" onchange="handleSearchFilter()" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-navy-700 text-xs font-medium text-navy-800 dark:text-slate-100 bg-white dark:bg-navy-950 outline-none focus:border-navy-700 dark:focus:border-teal-500 cursor-pointer">
+                            <option value="all">همه بخش‌ها</option>
+                            <option value="courses">فقط دروس دانشکده</option>
+                            <option value="skills">فقط مهارت‌ها و منابع</option>
+                            <option value="projects">فقط پروژه‌های عملی</option>
+                        </select>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- بنر اطلاع‌رسانی شخصی‌سازی بر اساس سطح -->
+            <div id="levelAdaptationBanner" class="hidden bg-navy-50/90 dark:bg-navy-900/90 border border-navy-200 dark:border-teal-800/70 rounded-2xl p-4 flex items-start gap-3 text-xs sm:text-sm text-navy-900 dark:text-navy-100 animate-reveal">
+                <div class="w-8 h-8 rounded-xl bg-navy-900 dark:bg-teal-600 text-teal-300 dark:text-white flex items-center justify-center shrink-0 mt-0.5">
+                    <i data-lucide="zap" class="w-4 h-4"></i>
+                </div>
+                <div id="levelAdaptationText" class="leading-relaxed"></div>
+            </div>
+
+            <!-- کانتینر تایم‌لاین عمودی مراحل (فاز ۱، فاز ۲، فاز ۳) -->
+            <div id="timelineContainer" class="space-y-6 relative">
+                <!-- فازهای تایم‌لاین توسط جاوااسکریپت رندر می‌شوند -->
+            </div>
+
+            <!-- پیام عدم یافتن نتیجه در جستجو -->
+            <div id="emptySearchState" class="hidden bg-white dark:bg-navy-900/85 rounded-2xl p-8 text-center border border-slate-200 dark:border-navy-800 space-y-2">
+                <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-navy-800 text-slate-400 dark:text-navy-400 flex items-center justify-center mx-auto">
+                    <i data-lucide="search-x" class="w-6 h-6"></i>
+                </div>
+                <h4 class="text-sm font-bold text-navy-900 dark:text-white">موردی مطابق با جستجوی شما یافت نشد</h4>
+                <p class="text-xs text-slate-500 dark:text-navy-300">عبارت جستجو را تغییر دهید یا فیلتر دسته‌بندی را روی «همه بخش‌ها» قرار دهید.</p>
+                <button onclick="clearSearchFilter()" class="mt-2 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-navy-900 dark:bg-teal-600 text-white text-xs font-semibold hover:bg-navy-800 dark:hover:bg-teal-500 transition cursor-pointer">
+                    پاک کردن فیلترها
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- فوتر آکادمیک انجمن علمی + لوگو -->
+    <footer class="bg-white dark:bg-navy-950/90 border-t border-slate-200/80 dark:border-navy-800 py-5 mt-12 no-print transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-navy-400">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-white p-0.5 border border-slate-200 dark:border-navy-700 flex items-center justify-center shrink-0 overflow-hidden">
+                    <img src="./logo.png" onerror="this.onerror=null; this.src='./favicon.ico';" alt="لوگوی راهنمای مسیر یادگیری" class="w-full h-full object-contain">
+                </div>
+                <p>تدوین‌شده توسط <strong class="text-navy-900 dark:text-white font-bold">انجمن علمی مهندسی کامپیوتر</strong> • منطبق بر سرفصل‌های مصوب وزارت علوم</p>
+            </div>
+            <p>تیک‌های پیشرفت شما به‌صورت خودکار در مرورگر ذخیره می‌شوند.</p>
+        </div>
+    </footer>
+
+    <!-- نوتیفیکیشن شناور (Toast) -->
+    <div id="toastBox" class="fixed bottom-5 left-5 z-50 hidden items-center gap-2.5 bg-navy-900 dark:bg-navy-800 text-white px-4 py-3 rounded-xl shadow-xl border border-navy-700 dark:border-navy-600 text-xs sm:text-sm animate-reveal no-print">
+        <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+        <span id="toastText">وضعیت پیشرفت ذخیره شد</span>
+    </div>
+
+    <script>
+        /**
+         * =========================================================================
+         * مدیریت تم روشن و تاریک (Dark Mode)
+         * =========================================================================
+         */
+        const THEME_STORAGE_KEY = 'ce_learning_path_theme';
+
+        function toggleTheme() {
+            const htmlEl = document.documentElement;
+            const isDark = htmlEl.classList.toggle('dark');
+            try {
+                localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
+            } catch (e) {}
+            showToast(isDark ? 'حالت تاریک فعال شد.' : 'حالت روشن فعال شد.');
+        }
+
+        /**
+         * =========================================================================
+         * پایگاه داده جامع مسیرهای یادگیری مهندسی کامپیوتر (۸ گرایش × ۳ فاز)
+         * =========================================================================
+         */
+        const STORAGE_KEY = 'ce_learning_path_progress_v1';
+
+        const LEVELS_DATA = [
+            {
+                id: 'beginner',
+                title: 'تازه‌وارد / ورودی جدید',
+                subtitle: 'بدون پیش‌زمینه برنامه‌نویسی (ترم ۱ تا ۳)',
+                description: 'شروع از صفر مطلق؛ تمرکز ویژه بر اصول تفکر الگوریتمی، ریاضیات پایه و دروس ترم‌های اول دانشکده.',
+                icon: 'sprout',
+                badge: 'شروع از پایه'
+            },
+            {
+                id: 'intermediate',
+                title: 'آشنا به مبانی',
+                subtitle: 'مسلط به مبانی برنامه‌نویسی و ساختمان داده',
+                description: 'عبور سریع از مقدمات (فاز ۱ به‌عنوان مرور) و تمرکز اصلی روی ابزارهای تخصصی، فریم‌ورک‌ها و دروس اصلی.',
+                icon: 'layers',
+                badge: 'تمرکز تخصصی'
+            },
+            {
+                id: 'advanced',
+                title: 'پیشرفته و آماده بازار کار',
+                subtitle: 'مسلط به مباحث تخصصی و دارای تجربه کدنویسی',
+                description: 'فازهای ۱ و ۲ به‌عنوان پیش‌نیاز گذرانده‌شده در نظر گرفته می‌شوند و تمرکز روی معماری سیستم، مقیاس‌پذیری و پروژه‌های صنعتی است.',
+                icon: 'rocket',
+                badge: 'تسلط و صنعت'
+            }
+        ];
+
+        const ROADMAP_DATABASE = {
+            ai: {
+                id: 'ai',
+                title: 'هوش مصنوعی و یادگیری ماشین',
+                enTitle: 'AI & Machine Learning',
+                icon: 'brain-circuit',
+                shortDesc: 'یادگیری ماشین، یادگیری عمیق، پردازش زبان طبیعی (NLP) و بینایی ماشین با تکیه بر ریاضیات و الگوریتم.',
+                summary: 'این مسیر شما را از مبانی ریاضی و برنامه‌نویسی پایتون به سمت طراحی شبکه‌های عصبی عمیق، مدل‌های زبانی بزرگ (LLMs) و استقرار مدل‌های هوش مصنوعی در محیط واقعی هدایت می‌کند.',
+                phases: [
+                    {
+                        phaseNum: 1,
+                        title: 'فاز اول: پایه‌سازی ریاضی، الگوریتم و پایتون',
+                        duration: 'ترم ۱ تا ۳ • پایه‌های علمی',
+                        goal: 'درک عمیق ریاضیات پشت مدل‌های یادگیری و تسلط بر برنامه‌نویسی علمی با Python',
+                        courses: [
+                            { id: 'ai_c1', name: 'مبانی برنامه‌نویسی و برنامه‌سازی پیشرفته', reason: 'یادگیری تفکر الگوریتمی، شیءگرایی و ساختار کدنویسی تمیز پیش از ورود به پایتون.' },
+                            { id: 'ai_c2', name: 'ریاضی عمومی ۱ و ۲ + جبر خطی', reason: 'قلب تپنده هوش مصنوعی؛ تمام عملیات شبکه‌های عصبی بر پایه ضرب ماتریس‌ها و گرادیان است.' },
+                            { id: 'ai_c3', name: 'آمار و احتمالات مهندسی', reason: 'درک توزیع‌های آماری، قضیه بیز، بیشینه‌سازی درست‌نمایی و ارزیابی مدل‌های یادگیری ماشین.' },
+                            { id: 'ai_c4', name: 'ساختمان داده‌ها و طراحی الگوریتم', reason: 'بهینه‌سازی پیچیدگی زمانی و فضایی پردازش داده‌های حجیم و الگوریتم‌های جستجو.' }
+                        ],
+                        skills: [
+                            { id: 'ai_s1', title: 'تسلط بر Python و اکوسستم علمی (NumPy, Pandas, Matplotlib)', resource: 'مستندات رسمی Python + دوره CS50P دانشگاه هاروارد' },
+                            { id: 'ai_s2', title: 'کنترل نسخه با Git و GitHub و کار با Jupyter Notebook', resource: 'کتاب Pro Git + مستندات رسمی Jupyter' },
+                            { id: 'ai_s3', title: 'مفاهیم جبر خطی کاربردی (بردارها، مقادیر ویژه، SVD)', resource: 'دوره جبر خطی پروفسور گیلبرت استرنگ (MIT 18.06)' }
+                        ],
+                        projects: [
+                            { id: 'ai_p1', title: 'تحلیل اکتشافی (EDA) و مصورسازی داده‌های واقعی با Pandas', level: 'پایه' },
+                            { id: 'ai_p2', title: 'پیاده‌سازی الگوریتم رگرسیون خطی و KNN از صفر فقط با NumPy', level: 'متوسط' }
+                        ]
+                    },
+                    {
+                        phaseNum: 2,
+                        title: 'فاز دوم: یادگیری ماشین کلاسیک و شبکه‌های عصبی',
+                        duration: 'ترم ۴ تا ۶ • تخصص‌گرایی',
+                        goal: 'آشنایی با الگوریتم‌های نظارت‌شده و بدون نظارت و شروع کار با فریم‌ورک‌های Deep Learning',
+                        courses: [
+                            { id: 'ai_c5', name: 'هوش مصنوعی (مبانی و جستجو)', reason: 'آشنایی با الگوریتم‌های جستجوی آگاهانه (A*)، منطق فازی، مسائل ارضای محدودیت و نظریه بازی‌ها.' },
+                            { id: 'ai_c6', name: 'مبانی یادگیری ماشین (درس اختیاری تخصصی)', reason: 'یادگیری اصولی درخت تصمیم، SVM، خوشه‌بندی، کاهش ابعاد (PCA) و جلوگیری از Overfitting.' },
+                            { id: 'ai_c7', name: 'پایگاه داده‌ها (Database)', reason: 'توانایی استخراج، پاک‌سازی و کوئری‌گیری از مخازن داده ساختاریافته با SQL.' }
+                        ],
+                        skills: [
+                            { id: 'ai_s4', title: 'یادگیری ماشین کلاسیک با Scikit-Learn و XGBoost', resource: 'کتاب Hands-On Machine Learning (Aurélien Géron)' },
+                            { id: 'ai_s5', title: 'مبانی شبکه‌های عصبی و Deep Learning با PyTorch', resource: 'دوره Machine Learning Specialization (Andrew Ng) + آموزش‌های رسمی PyTorch' },
+                            { id: 'ai_s6', title: 'مقدمات پردازش تصویر (OpenCV) یا پردازش متن (NLTK / spaCy)', resource: 'دوره CS231n استنفورد (بینایی ماشین)' }
+                        ],
+                        projects: [
+                            { id: 'ai_p3', title: 'سیستم پیش‌بینی قیمت مسکن یا تشخیص تقلب بانکی با Scikit-Learn', level: 'متوسط' },
+                            { id: 'ai_p4', title: 'طبقه‌بندی تصاویر پزشکی یا تشخیص احساسات نظرات فارسی با PyTorch', level: 'پیشرفته' }
+                        ]
+                    },
+                    {
+                        phaseNum: 3,
+                        title: 'فاز سوم: معماری‌های پیشرفته، LLMها و MLOps',
+                        duration: 'ترم ۷ تا ۸ و ورود به صنعت • تسلط',
+                        goal: 'کار با مدل‌های ترنسفورمر، استقرار مدل‌ها در محیط تولید (Production) و ساخت رزومه پژوهشی/صنعتی',
+                        courses: [
+                            { id: 'ai_c8', name: 'شبکه‌های عصبی عمیق / پردازش زبان طبیعی (اختیاری)', reason: 'درک عمیق معماری Transformer، مکانیزم Attention و مدل‌های زبانی مدرن.' },
+                            { id: 'ai_c9', name: 'رایانش ابری و سیستم‌های توزیع‌شده', reason: 'آموزش و استقرار مدل‌های سنگین هوش مصنوعی روی کلاسترهای GPU و سرورهای ابری.' }
+                        ],
+                        skills: [
+                            { id: 'ai_s7', title: 'کار با Hugging Face Transformers و Fine-Tuning مدل‌های زبانی (LoRA)', resource: 'دوره رایگان Hugging Face NLP Course' },
+                            { id: 'ai_s8', title: 'اصول MLOps: بسته‌بندی مدل با FastAPI، Docker و ردیابی آزمایش‌ها (MLflow)', resource: 'مستندات FastAPI و Docker + دوره Full Stack Deep Learning' },
+                            { id: 'ai_s9', title: 'معماری‌های RAG (Retrieval-Augmented Generation) و پایگاه‌داده‌های برداری', resource: 'مستندات LangChain / LlamaIndex و ChromaDB' }
+                        ],
+                        projects: [
+                            { id: 'ai_p5', title: 'ساخت دستیار هوشمند پاسخگو روی جزوات درسی دانشکده با معماری RAG', level: 'رزومه‌ساز' },
+                            { id: 'ai_p6', title: 'سرویس‌دهی یک مدل بینایی ماشین در قالب API داکرایز شده با مانیتورینگ کامل', level: 'صنعتی' }
+                        ]
+                    }
+                ]
+            },
+
+            ai_agents: {
+                id: 'ai_agents',
+                title: 'طراحی و مهندسی عامل‌های هوشمند',
+                enTitle: 'AI Agents & Agentic Engineering',
+                icon: 'bot',
+                shortDesc: 'ساخت ایجنت‌های خودکار، Tool Calling، پروتکل MCP، حافظه، RAG پیشرفته و معماری‌های Multi-Agent.',
+                summary: 'این مسیر شما را از کار با مدل‌های زبانی بزرگ (LLM) به سمت مهندسی عامل‌های هوشمند آماده برای محیط واقعی (Production) هدایت می‌کند؛ با تمرکز بر دقت، کیفیت خروجی، کاهش هزینه توکن و زمان اجرا (Latency).',
+                phases: [
+                    {
+                        phaseNum: 1,
+                        title: 'فاز اول: مبانی LLM، پرامپت‌نویسی و فراخوانی ابزار (MCP)',
+                        duration: 'ترم ۲ تا ۴ • پایه‌های عامل هوشمند',
+                        goal: 'درک تفاوت Workflow و Agent، تسلط بر Structured Outputs و ساخت ابزارهای امن با پروتکل MCP',
+                        courses: [
+                            { id: 'agt_c1', name: 'مبانی برنامه‌نویسی و برنامه‌سازی پیشرفته', reason: 'تسلط بر کار با APIها، ساختار JSON، مدیریت خطاها (Error Handling) و برنامه‌نویسی ناهمگام (Async).' },
+                            { id: 'agt_c2', name: 'ساختمان داده‌ها و طراحی الگوریتم', reason: 'مدیریت گراف‌های اجرایی، حلقه‌ها (Loops)، صف وظایف و بهینه‌سازی پیچیدگی زمانی اجرا.' },
+                            { id: 'agt_c3', name: 'مهندسی نرم‌افزار ۱', reason: 'طراحی قراردادهای ورودی/خروجی (Schema Validation) و نوشتن ابزارهای ماژولار و قابل تست.' }
+                        ],
+                        skills: [
+                            { id: 'agt_s1', title: 'مبانی LLM به Agent، پرامپت‌نویسی ساختاری و Structured Outputs (Pydantic / JSON Schema)', resource: 'راهنمای رسمی Building Effective Agents (Anthropic)' },
+                            { id: 'agt_s2', title: 'فراخوانی ابزار (Tool Calling)، پروتکل MCP و امنیت ابزارها (Validation & Sandboxing)', resource: 'مستندات رسمی Model Context Protocol + دوره Functions, Tools and Agents' },
+                            { id: 'agt_s3', title: 'تفاوت مدل‌های سبک و سنگین برای Routing و مدیریت اولیه هزینه توکن', resource: 'مستندات API مدل‌های زبانی و Prompt Caching' }
+                        ],
+                        projects: [
+                            { id: 'agt_p1', title: 'ساخت یک دستیار خط فرمان (CLI) متصل به ۲ تا ۳ ابزار امن با خروجی JSON ساختاریافته', level: 'پایه' },
+                            { id: 'agt_p2', title: 'پیاده‌سازی یک MCP Server اختصاصی برای اتصال LLM به دیتابیس یا فایل‌های لوکال با اعتبارسنجی ورودی', level: 'متوسط' }
+                        ]
+                    },
+                    {
+                        phaseNum: 2,
+                        title: 'فاز دوم: مدیریت حافظه، RAG بهینه و معماری‌های Agentic',
+                        duration: 'ترم ۴ تا ۶ • تخصص‌گرایی و مهندسی زمینه',
+                        goal: 'پیاده‌سازی حافظه نشست و ماندگار، بازیابی دقیق دانش (RAG) و انتخاب الگوی معماری مناسب',
+                        courses: [
+                            { id: 'agt_c4', name: 'پایگاه داده‌ها و بازیابی اطلاعات', reason: 'کار با دیتابیس‌های رابطه‌ای، ایندکس‌گذاری، جستجوی برداری (Vector Search) و Hybrid Search.' },
+                            { id: 'agt_c5', name: 'هوش مصنوعی و سیستم‌های هوشمند', reason: 'درک الگوریتم‌های جستجو، برنامه‌ریزی (Planning) و تصمیم‌گیری چندمرحله‌ای.' },
+                            { id: 'agt_c6', name: 'سیستم‌های عامل و شبکه‌های کامپیوتری', reason: 'درک مدیریت Session، کش کردن با Redis و اجرای موازی ابزارها (Parallel Tool Calling).' }
+                        ],
+                        skills: [
+                            { id: 'agt_s4', title: 'مدیریت زمینه و حافظه نشست (Summarization, Sliding Window, Context Compression)', resource: 'دوره LLMs as Operating Systems: Agent Memory (DeepLearning.AI)' },
+                            { id: 'agt_s5', title: 'حافظه ماندگار و RAG پیشرفته (Chunking بهینه، Reranking، Sentence-Window Retrieval)', resource: 'دوره Building and Evaluating Advanced RAG (DeepLearning.AI)' },
+                            { id: 'agt_s6', title: 'معماری‌های عامل هوشمند (ReAct، Routing، Parallelization، Orchestrator-Worker)', resource: 'دوره AI Agents in LangGraph (درک مفاهیم گراف و چرخه‌ها)' }
+                        ],
+                        projects: [
+                            { id: 'agt_p3', title: 'ساخت سیستم پرسش‌وپاسخ روی جزوات دانشکده با RAG بهینه و کش کردن کوئری‌ها در Redis', level: 'متوسط' },
+                            { id: 'agt_p4', title: 'طراحی یک ایجنت تحقیقاتی چندمرحله‌ای با حافظه نشست فشرده‌ساز و اجرای موازی ابزارها', level: 'پیشرفته' }
+                        ]
+                    },
+                    {
+                        phaseNum: 3,
+                        title: 'فاز سوم: ارزیابی، Tracing، بهینه‌سازی و فریم‌ورک‌های سازمانی (MAF)',
+                        duration: 'ترم ۶ تا ۸ و مسابقات/صنعت • تسلط',
+                        goal: 'رصد ردپاهای اجرا، کاهش هزینه توکن و Latency و پیاده‌سازی سیستم‌های Multi-Agent روی MAF',
+                        courses: [
+                            { id: 'agt_c7', name: 'مهندسی نرم‌افزار ۲ (تست و معماری)', reason: 'ساخت پایپ‌لاین تست خودکار (Automated Evals) و جلوگیری از رگرسیون کیفیت پرامپت‌ها.' },
+                            { id: 'agt_c8', name: 'رایانش ابری و سیستم‌های توزیع‌شده', reason: 'استقرار مقیاس‌پذیر ایجنت‌ها، مانیتورینگ گلوگاه‌های زمانی و مدیریت صف درخواست‌ها.' }
+                        ],
+                        skills: [
+                            { id: 'agt_s7', title: 'ردپاهای اجرا (Execution Traces)، دیباگینگ و ساخت Golden Dataset برای ارزیابی دقت', resource: 'دوره Evaluating and Debugging Generative AI و Automated Testing for LLMOps' },
+                            { id: 'agt_s8', title: 'معماری‌های چندعاملی (Multi-Agent) با Microsoft Agent Framework (AutoGen / Semantic Kernel)', resource: 'دوره AI Agentic Design Patterns with AutoGen + Microsoft Learn' },
+                            { id: 'agt_s9', title: 'مهندسی هزینه و سرعت: هرس کردن Tool Output، تعیین max_iterations و مانیتورینگ مصرف توکن', resource: 'مستندات OpenTelemetry و استانداردهای LLMOps' }
+                        ],
+                        projects: [
+                            { id: 'agt_p5', title: 'راه‌اندازی سیستم ارزیابی خودکار (Eval Pipeline) برای مقایسه دقت، هزینه توکن و Latency بین دو نسخه ایجنت', level: 'رزومه‌ساز' },
+                            { id: 'agt_p6', title: 'ساخت یک سامانه چندعاملی (Multi-Agent) کامل روی بستر Microsoft Agent Framework با داشبورد Trace', level: 'صنعتی' }
+                        ]
+                    }
+                ]
+            },
+
+            web: {
+                id: 'web',
+                title: 'توسعه وب فول‌استک',
+                enTitle: 'Full-Stack Web Development',
+                icon: 'globe',
+                shortDesc: 'طراحی رابط‌های کاربری مدرن (Frontend)، توسعه سرور و APIهای مقیاس‌پذیر (Backend) و پایگاه داده.',
+                summary: 'مسیر جامع تبدیل شدن به یک مهندس وب فول‌استک؛ از استانداردهای بنیادین وب و جاوااسکریپت مدرن تا فریم‌ورک‌های React/Next.js، معماری بک‌اند و استقرار روی سرور.',
+                phases: [
+                    {
+                        phaseNum: 1,
+                        title: 'فاز اول: مبانی وب، جاوااسکریپت مدرن و کنترل نسخه',
+                        duration: 'ترم ۱ تا ۳ • پایه‌های مهندسی وب',
+                        goal: 'تسلط کامل بر ساختار صفحات وب، استایل‌دهی واکنش‌گرا و منطق برنامه‌نویسی در مرورگر',
+                        courses: [
+                            { id: 'web_c1', name: 'مبانی برنامه‌نویسی و برنامه‌سازی پیشرفته', reason: 'درک مفاهیم متغیرها، توابع، برنامه‌نویسی شیءگرا و مدیریت خطاها در هر زبان برنامه‌نویسی.' },
+                            { id: 'web_c2', name: 'کارگاه کامپیوتر و مبانی فناوری اطلاعات', reason: 'آشنایی اولیه با نحوه کار اینترنت، مرورگرها، دامنه و ابزارهای توسعه.' },
+                            { id: 'web_c3', name: 'ساختمان داده‌ها', reason: 'درک درخت DOM، جداول هش (Object/Map در JS) و بهینه‌سازی عملیات جستجو و فیلتر در رابط کاربری.' }
+                        ],
+                        skills: [
+                            { id: 'web_s1', title: 'HTML5 معنایی (Semantic) و CSS3 مدرن (Flexbox, Grid, Tailwind CSS)', resource: 'مستندات MDN Web Docs + دوره رایگان FreeCodeCamp' },
+                            { id: 'web_s2', title: 'جاوااسکریپت مدرن (ES6+): Promises, Async/Await, Fetch API, Closures', resource: 'کتاب آنلاین Eloquent JavaScript + سایت JavaScript.info' },
+                            { id: 'web_s3', title: 'مدیریت کد با Git و انتشار پروژه روی GitHub Pages / Vercel', resource: 'مستندات رسمی GitHub Skills' }
+                        ],
+                        projects: [
+                            { id: 'web_p1', title: 'طراحی وب‌سایت معرفی شخصی (Portfolio) کاملاً واکنش‌گرا با HTML و Tailwind', level: 'پایه' },
+                            { id: 'web_p2', title: 'اپلیکیشن مدیریت وظایف (To-Do) یا هواشناسی متصل به API عمومی با JS خالص', level: 'متوسط' }
+                        ]
+                    },
+                    {
+                        phaseNum: 2,
+                        title: 'فاز دوم: فریم‌ورک‌های مدرن فرانت‌اند و توسعه بک‌اند',
+                        duration: 'ترم ۴ تا ۶ • ساخت سامانه‌های پویا',
+                        goal: 'تسلط بر یک فریم‌ورک فرانت‌اند مدرن و توانایی طراحی API و اتصال به پایگاه داده',
+                        courses: [
+                            { id: 'web_c4', name: 'مهندسی اینترنت (طراحی وب)', reason: 'درک عمیق پروتکل HTTP/HTTPS، کوکی‌ها، Session، امنیت وب (CORS, XSS) و معماری کلاینت-سرور.' },
+                            { id: 'web_c5', name: 'پایگاه داده‌ها (Database)', reason: 'طراحی اصولی جداول رابطه‌ای (Normalization)، نوشتن کوئری‌های بهینه SQL و کار با Indexها.' },
+                            { id: 'web_c6', name: 'شبکه‌های کامپیوتری', reason: 'فهم دقیق DNS، TCP/IP، لایه‌های شبکه و نحوه انتقال بسته‌ها بین کاربر و سرور.' }
+                        ],
+                        skills: [
+                            { id: 'web_s4', title: 'توسعه فرانت‌اند با React.js و TypeScript (مدیریت State و Hooks)', resource: 'مستندات رسمی جدید React (react.dev) + مستندات TypeScript' },
+                            { id: 'web_s5', title: 'توسعه بک‌اند با Node.js (Express/NestJS) یا Python (Django/FastAPI)', resource: 'مستندات رسمی Node.js / Django + دوره Full Stack Open دانشگاه هلسینکی' },
+                            { id: 'web_s6', title: 'طراحی RESTful API، احراز هویت (JWT / OAuth) و کار با PostgreSQL', resource: 'مستندات PostgreSQL و Prisma ORM' }
+                        ],
+                        projects: [
+                            { id: 'web_p3', title: 'پلتفرم وبلاگ یا فروشگاه اینترنتی با پنل مدیریت، احراز هویت JWT و دیتابیس PostgreSQL', level: 'متوسط' },
+                            { id: 'web_p4', title: 'داشبورد تحلیلی تعاملی با React + TypeScript متصل به بک‌اند اختصاصی', level: 'پیشرفته' }
+                        ]
+                    },
+                    {
+                        phaseNum: 3,
+                        title: 'فاز سوم: معماری فول‌استک مقیاس‌پذیر، کشینگ و استقرار',
+                        duration: 'ترم ۷ تا ۸ و بازار کار • سطح مهندسی',
+                        goal: 'بهینه‌سازی سرعت و SEO، کار با Next.js، تست‌نویسی و استقرار حرفه‌ای روی سرور لینوکسی',
+                        courses: [
+                            { id: 'web_c7', name: 'مهندسی نرم‌افزار ۱ و ۲', reason: 'کار تیمی با متدولوژی Agile/Scrum، طراحی معماری نرم‌افزار و تست‌نویسی.' },
+                            { id: 'web_c8', name: 'سیستم‌های عامل', reason: 'مدیریت پردازش‌ها، Threadها و کار با محیط سرور لینوکس برای استقرار برنامه.' }
+                        ],
+                        skills: [
+                            { id: 'web_s7', title: 'فریم‌ورک فول‌استک Next.js (SSR, SSG, Server Actions) و بهینه‌سازی Core Web Vitals', resource: 'دوره رسمی Next.js Learn' },
+                            { id: 'web_s8', title: 'کشینگ با Redis، ارتباط بلادرنگ با WebSockets و صف پیام (RabbitMQ)', resource: 'مستندات رسمی Redis و Socket.io' },
+                            { id: 'web_s9', title: 'کانتینرسازی با Docker، تنظیم Nginx و راه‌اندازی CI/CD با GitHub Actions', resource: 'مستندات رسمی Docker و Nginx' }
+                        ],
+                        projects: [
+                            { id: 'web_p5', title: 'پلتفرم جامع مدیریت رویدادها و ثبت‌نام کارگاه‌های انجمن علمی با درگاه پرداخت آزمایشی', level: 'رزومه‌ساز' },
+                            { id: 'web_p6', title: 'اپلیکیشن چت و همکاری گروهی بلادرنگ (Real-time) داکرایز شده با Redis و WebSocket', level: 'صنعتی' }
+                        ]
+                    }
+                ]
+            },
+
+            security: {
+                id: 'security',
+                title: 'امنیت سایبری و شبکه',
+                enTitle: 'Cybersecurity & Networks',
+                icon: 'shield-check',
+                shortDesc: 'تست نفوذ (Pentesting)، امنیت شبکه، رمزنگاری، تحلیل بدافزار و دفاع سایبری (Blue Team).',
+                summary: 'در این مسیر ابتدا زیرساخت‌های سیستم‌عامل و شبکه‌های کامپیوتری را عمیقاً می‌شناسید و سپس تکنیک‌های کشف آسیب‌پذیری، ایمن‌سازی سامانه‌ها و رمزنگاری را فرا می‌گیرید.',
+                phases: [
+                    {
+                        phaseNum: 1,
+                        title: 'فاز اول: تسلط بر لینوکس، مبانی شبکه و اسکریپت‌نویسی',
+                        duration: 'ترم ۱ تا ۳ • زیرساخت‌های بنیادین',
+                        goal: 'شناخت دقیق نحوه عملکرد سیستم‌عامل، خط فرمان لینوکس و مفاهیم پایه شبکه',
+                        courses: [
+                            { id: 'sec_c1', name: 'مبانی برنامه‌نویسی و زبان C', reason: 'درک مدیریت حافظه، اشاره‌گرها و آسیب‌پذیری‌های سطح پایین مانند Buffer Overflow.' },
+                            { id: 'sec_c2', name: 'ریاضیات گسسته', reason: 'پایه نظری نظریه اعداد، گراف‌ها و الگوریتم‌های رمزنگاری مدرن.' },
+                            { id: 'sec_c3', name: 'معماری کامپیوتر و زبان اسمبلی', reason: 'فهم نحوه اجرای دستورالعمل‌ها در CPU و رجیسترها که برای مهندسی معکوس ضروری است.' }
+                        ],
+                        skills: [
+                            { id: 'sec_s1', title: 'تسلط بر خط فرمان لینوکس (Bash Scripting, Permissions, Processes)', resource: 'چالش‌های Bandit در سایت OverTheWire + کتاب The Linux Command Line' },
+                            { id: 'sec_s2', title: 'مفاهیم پایه شبکه (مدل OSI، آدرس‌دهی IPv4/IPv6، Subnetting، DNS، DHCP)', resource: 'سرفصل‌های CompTIA Network+ و دوره CCNA' },
+                            { id: 'sec_s3', title: 'اسکریپت‌نویسی امنیتی با Python برای خودکارسازی ابزارها', resource: 'کتاب Black Hat Python' }
+                        ],
+                        projects: [
+                            { id: 'sec_p1', title: 'نوشتن اسکریپت Bash برای مانیتورینگ لاگ‌های سیستم و تشخیص تلاش‌های ناموفق ورود', level: 'پایه' },
+                            { id: 'sec_p2', title: 'ساخت یک اسکنر پورت ساده (Port Scanner) با Python و ماژول Socket', level: 'متوسط' }
+                        ]
+                    },
+                    {
+                        phaseNum: 2,
+                        title: 'فاز دوم: امنیت وب، تحلیل ترافیک و تست نفوذ مقدماتی',
+                        duration: 'ترم ۴ تا ۶ • کشف و تحلیل آسیب‌پذیری‌ها',
+                        goal: 'شناخت آسیب‌پذیری‌های رایج وب (OWASP Top 10) و تحلیل بسته‌های شبکه',
+                        courses: [
+                            { id: 'sec_c4', name: 'شبکه‌های کامپیوتری و آزمایشگاه شبکه', reason: 'تسلط کامل بر پروتکل‌های TCP/UDP، مسیریابی، سوئیچینگ و تحلیل ترافیک.' },
+                            { id: 'sec_c5', name: 'سیستم‌های عامل و آزمایشگاه سیستم‌عامل', reason: 'درک کرنل، مدیریت حافظه مجازی، سیستم فایل‌ها و مکانیزم‌های کنترل دسترسی.' },
+                            { id: 'sec_c6', name: 'پایگاه داده‌ها و مهندسی اینترنت', reason: 'فهم دقیق نحوه کار اپلیکیشن‌های وب برای کشف باگ‌هایی مانند SQL Injection و XSS.' }
+                        ],
+                        skills: [
+                            { id: 'sec_s4', title: 'تحلیل بسته‌های شبکه با Wireshark و اسکن شبکه با Nmap', resource: 'مستندات رسمی Nmap + آزمایشگاه‌های تحلیل ترافیک Wireshark' },
+                            { id: 'sec_s5', title: 'تست نفوذ وب (OWASP Top 10) و کار با Burp Suite', resource: 'آکادمی رایگان PortSwigger Web Security Academy' },
+                            { id: 'sec_s6', title: 'حل چالش‌های عملی امنیت در پلتفرم‌های آموزشی', resource: 'مسیرهای Pre-Security و Jr Penetration Tester در TryHackMe' }
+                        ],
+                        projects: [
+                            { id: 'sec_p3', title: 'راه‌اندازی آزمایشگاه آسیب‌پذیر DVWA/Juice Shop و مستندسازی روش کشف و رفع باگ‌ها', level: 'متوسط' },
+                            { id: 'sec_p4', title: 'تحلیل فایل‌های PCAP ترافیک مشکوک شبکه با Wireshark و استخراج شاخص‌های نفوذ (IoC)', level: 'پیشرفته' }
+                        ]
+                    },
+                    {
+                        phaseNum: 3,
+                        title: 'فاز سوم: رمزنگاری، دفاع سایبری (SOC) و امنیت پیشرفته',
+                        duration: 'ترم ۷ تا ۸ و ورود به صنعت • تخصص‌گرایی',
+                        goal: 'انتخاب گرایش تخصصی (تیم قرمز/تست نفوذ یا تیم آبی/مرکز عملیات امنیت SOC)',
+                        courses: [
+                            { id: 'sec_c7', name: 'امنیت شبکه و رمزنگاری (درس تخصصی)', reason: 'درک الگوریتم‌های رمزنگاری متقارن/نامتقارن (AES, RSA)، امضای دیجیتال و پروتکل TLS.' },
+                            { id: 'sec_c8', name: 'مهندسی نرم‌افزار (توسعه امن - DevSecOps)', reason: 'ادغام تست‌های امنیتی در چرخه تولید نرم‌افزار و بازبینی کد امن.' }
+                        ],
+                        skills: [
+                            { id: 'sec_s7', title: 'تست نفوذ شبکه و سیستم‌عامل با Metasploit و تکنیک‌های ارتقای سطح دسترسی', resource: 'پلتفرم Hack The Box (HTB Academy)' },
+                            { id: 'sec_s8', title: 'دفاع سایبری، تحلیل لاگ و کار با سیستم‌های SIEM (مانند Wazuh یا Splunk)', resource: 'مسیر SOC Level 1 در TryHackMe + مستندات Wazuh' },
+                            { id: 'sec_s9', title: 'مبانی مهندسی معکوس با Ghidra و تحلیل بدافزار در محیط ایزوله', resource: 'کتاب Practical Malware Analysis' }
+                        ],
+                        projects: [
+                            { id: 'sec_p5', title: 'راه‌اندازی سیستم SIEM متن‌باز (Wazuh) روی شبکه مجازی و تعریف قوانین هشدار حمله', level: 'رزومه‌ساز' },
+                            { id: 'sec_p6', title: 'نوشتن گزارش کامل تست نفوذ (Pentest Report) استاندارد برای یک سامانه آزمایشی', level: 'صنعتی' }
+                        ]
+                    }
+                ]
+            },
+
+            mobile: {
+                id: 'mobile',
+                title: 'برنامه‌نویسی موبایل',
+                enTitle: 'Mobile App Development',
+                icon: 'smartphone',
+                shortDesc: 'توسعه اپلیکیشن‌های بومی اندروید (Kotlin) یا چندسکویی (Flutter / React Native) با تجربه کاربری روان.',
+                summary: 'یادگیری اصول طراحی رابط کاربری موبایل، معماری‌های استاندارد اپلیکیشن، ذخیره‌سازی آفلاین، اتصال به سرویس‌های ابری و انتشار اپلیکیشن در مارکت‌ها.',
+                phases: [
+                    {
+                        phaseNum: 1,
+                        title: 'فاز اول: برنامه‌نویسی شیءگرا و مبانی توسعه موبایل',
+                        duration: 'ترم ۱ تا ۳ • پایه‌های نرم‌افزاری',
+                        goal: 'تسلط بر مفاهیم شیءگرایی (OOP) و انتخاب اکوسیستم توسعه (Native یا Cross-Platform)',
+                        courses: [
+                            { id: 'mob_c1', name: 'برنامه‌سازی پیشرفته (شیءگرایی)', reason: 'تمام فریم‌ورک‌های موبایل (اندروید و فلاتر) شدیداً بر پایه وراثت، چندریختی و الگوهای طراحی بنا شده‌اند.' },
+                            { id: 'mob_c2', name: 'ساختمان داده‌ها', reason: 'مدیریت بهینه لیست‌های طولانی، کش کردن تصاویر و جلوگیری از کندی رابط کاربری (Jank).' },
+                            { id: 'mob_c3', name: 'کارگاه کامپیوتر و Git', reason: 'مدیریت نسخه‌های مختلف اپلیکیشن و همکاری تیمی روی مخازن کد.' }
+                        ],
+                        skills: [
+                            { id: 'mob_s1', title: 'تسلط بر زبان Dart (برای Flutter) یا Kotlin (برای Android Native)', resource: 'مستندات رسمی Dart.dev و Kotlinlang.org' },
+                            { id: 'mob_s2', title: 'آشنایی با محیط Android Studio، شبیه‌سازها و ابزارهای دیباگینگ', resource: 'دوره رسمی Android Basics with Compose (Google)' },
+                            { id: 'mob_s3', title: 'اصول طراحی رابط کاربری موبایل (Material Design 3) و چیدمان‌های واکنش‌گرا', resource: 'راهنمای رسمی Material Design 3 گوگل' }
+                        ],
+                        projects: [
+                            { id: 'mob_p1', title: 'اپلیکیشن ماشین‌حساب مهندسی یا مبدل واحد با طراحی Material Design', level: 'پایه' },
+                            { id: 'mob_p2', title: 'اپلیکیشن یادداشت‌برداری با قابلیت دسته‌بندی و جستجو در حافظه داخلی', level: 'متوسط' }
+                        ]
+                    },
+                    {
+                        phaseNum: 2,
+                        title: 'فاز دوم: مدیریت وضعیت (State)، شبکه و دیتابیس محلی',
+                        duration: 'ترم ۴ تا ۶ • ساخت اپلیکیشن‌های واقعی',
+                        goal: 'ارتباط با سرورهای REST API، ذخیره داده‌ها برای حالت آفلاین و معماری تمیز کد',
+                        courses: [
+                            { id: 'mob_c4', name: 'پایگاه داده‌ها (Database)', reason: 'کار با پایگاه‌داده‌های سبک داخلی موبایل مانند SQLite، Room یا Isar/Hive.' },
+                            { id: 'mob_c5', name: 'شبکه‌های کامپیوتری و مهندسی اینترنت', reason: 'درک درخواست‌های HTTP، مدیریت خطاهای قطعی اینترنت، Timeout و احراز هویت توکنی.' },
+                            { id: 'mob_c6', name: 'سیستم‌های عامل', reason: 'فهم چرخه حیات اپلیکیشن (App Lifecycle)، پردازش‌های پس‌زمینه (Background Services) و مدیریت باتری.' }
+                        ],
+                        skills: [
+                            { id: 'mob_s4', title: 'تسلط بر Flutter (Widgets, Navigation) یا Jetpack Compose در اندروید', resource: 'مستندات رسمی Flutter.dev / Android Developers' },
+                            { id: 'mob_s5', title: 'مدیریت وضعیت پیشرفته (BLoC / Riverpod در فلاتر یا ViewModel/StateFlow در کاتلین)', resource: 'مستندات رسمی Riverpod / BLoC Library' },
+                            { id: 'mob_s6', title: 'ارتباط با API (Dio / Retrofit) و ذخیره‌سازی آفلاین (SQLite / Room)', resource: 'مستندات کتابخانه‌های Dio و Retrofit' }
+                        ],
+                        projects: [
+                            { id: 'mob_p3', title: 'اپلیکیشن خبری یا فروشگاهی متصل به API با قابلیت کش کردن داده‌ها برای حالت آفلاین', level: 'متوسط' },
+                            { id: 'mob_p4', title: 'اپلیکیشن مدیریت هزینه‌های دانشجویی با نمودارهای آماری و خروجی گزارش', level: 'پیشرفته' }
+                        ]
+                    },
+                    {
+                        phaseNum: 3,
+                        title: 'فاز سوم: معماری تمیز، تست‌نویسی و انتشار در مارکت‌ها',
+                        duration: 'ترم ۷ تا ۸ و بازار کار • سطح حرفه‌ای',
+                        goal: 'ساخت اپلیکیشن‌های مقیاس‌پذیر، نوتیفیکیشن، نقشه، بهینه‌سازی عملکرد و انتشار نسخه نهایی',
+                        courses: [
+                            { id: 'mob_c7', name: 'مهندسی نرم‌افزار ۱ و ۲', reason: 'پیاده‌سازی معماری‌های Clean Architecture و MVVM و نوشتن Unit Test و UI Test.' },
+                            { id: 'mob_c8', name: 'طراحی رابط کاربر (HCI - درس اختیاری)', reason: 'بهبود تجربه کاربری (UX)، دسترسی‌پذیری و انیمیشن‌های استاندارد موبایل.' }
+                        ],
+                        skills: [
+                            { id: 'mob_s7', title: 'پیاده‌سازی Clean Architecture، تزریق وابستگی (Dependency Injection) و تست خودکار', resource: 'مقالات معماری اپلیکیشن در Android Architecture Guide' },
+                            { id: 'mob_s8', title: 'سرویس‌های ابری موبایل: اعلان‌ها (Push Notifications)، نقشه و پرداخت درون‌برنامه‌ای', resource: 'مستندات Firebase / سرویس‌های بومی نقشه و پرداخت' },
+                            { id: 'mob_s9', title: 'بهینه‌سازی حجم خروجی (APK/AAB)، امنیت کد (Obfuscation) و انتشار در کافه‌بازار / گوگل‌پلی', resource: 'راهنمای انتشار اپلیکیشن Google Play Console' }
+                        ],
+                        projects: [
+                            { id: 'mob_p5', title: 'اپلیکیشن همراه دانشجویان دانشگاه (نقشه دانشگاه، سلف، برنامه‌ریز درسی و اعلانات)', level: 'رزومه‌ساز' },
+                            { id: 'mob_p6', title: 'اپلیکیشن ردیابی فعالیت‌های ورزشی یا مکان‌محور با نقشه و همگام‌سازی ابری', level: 'صنعتی' }
+                        ]
+                    }
+                ]
+            },
+
+            datascience: {
+                id: 'datascience',
+                title: 'علم داده و کلان‌داده',
+                enTitle: 'Data Science & Big Data',
+                icon: 'bar-chart-3',
+                shortDesc: 'تحلیل داده‌های حجیم، مهندسی داده (Data Engineering)، هوش تجاری (BI) و تصمیم‌گیری داده‌محور.',
+                summary: 'تمرکز این مسیر بر استخراج بینش از داده‌های پیچیده، ساخت خطوط لوله پردازش کلان‌داده (Data Pipelines) و طراحی داشبوردهای مدیریتی و تحلیلی است.',
+                phases: [
+                    {
+                        phaseNum: 1,
+                        title: 'فاز اول: آمار، احتمالات و برنامه‌نویسی تحلیل داده',
+                        duration: 'ترم ۱ تا ۳ • پایه‌های تحلیلی',
+                        goal: 'تسلط بر مفاهیم آماری و ابزارهای اولیه دست‌کاری و پاک‌سازی داده‌ها',
+                        courses: [
+                            { id: 'ds_c1', name: 'آمار و احتمالات مهندسی', reason: 'مهم‌ترین درس این گرایش؛ آزمون فرض، رگرسیون، همبستگی و استنباط آماری پایه تحلیل داده است.' },
+                            { id: 'ds_c2', name: 'مبانی برنامه‌نویسی و ساختمان داده‌ها', reason: 'توانایی پردازش ساختارهای داده‌ای پیچیده و بهینه‌سازی الگوریتم‌های جستجو و مرتب‌سازی.' },
+                            { id: 'ds_c3', name: 'ریاضی عمومی و جبر خطی', reason: 'درک فضای چندبعدی داده‌ها و روش‌های کاهش ابعاد.' }
+                        ],
+                        skills: [
+                            { id: 'ds_s1', title: 'تسلط عمیق بر Python برای علم داده (Pandas, NumPy, SciPy)', resource: 'کتاب Python for Data Analysis (Wes McKinney)' },
+                            { id: 'ds_s2', title: 'مصورسازی حرفه‌ای داده با Matplotlib، Seaborn و Plotly', resource: 'مستندات رسمی Seaborn و Plotly' },
+                            { id: 'ds_s3', title: 'آمار کاربردی و طراحی آزمایش (A/B Testing)', resource: 'دوره Statistics with Python (دانشگاه میشیگان)' }
+                        ],
+                        projects: [
+                            { id: 'ds_p1', title: 'پاک‌سازی و تحلیل آماری مجموعه داده‌های عمومی (مانند Kaggle) و ارائه گزارش تحلیلی', level: 'پایه' },
+                            { id: 'ds_p2', title: 'پیاده‌سازی شبیه‌سازی آزمون A/B برای بررسی تأثیر تغییر در یک وب‌سایت', level: 'متوسط' }
+                        ]
+                    },
+                    {
+                        phaseNum: 2,
+                        title: 'فاز دوم: مهندسی پایگاه داده، SQL پیشرفته و هوش تجاری',
+                        duration: 'ترم ۴ تا ۶ • مدیریت و مدل‌سازی داده',
+                        goal: 'تسلط بر کوئری‌های تحلیلی سنگین، انبار داده (Data Warehouse) و ساخت داشبوردهای مدیریتی',
+                        courses: [
+                            { id: 'ds_c4', name: 'پایگاه داده‌ها و آزمایشگاه پایگاه داده', reason: 'قلب مهندسی داده؛ تسلط بر SQL پیشرفته، Window Functions، ایندکس‌گذاری و طراحی انبار داده.' },
+                            { id: 'ds_c5', name: 'داده‌کاوی (Data Mining - درس اختیاری)', reason: 'یادگیری الگوریتم‌های کشف قوانین انجمنی، خوشه‌بندی مشتریان و تشخیص ناهنجاری (Anomaly Detection).' },
+                            { id: 'ds_c6', name: 'سیستم‌های عامل و لینوکس', reason: 'اجرای اسکریپت‌های پردازش داده و زمان‌بندی وظایف (Cron Jobs) روی سرور.' }
+                        ],
+                        skills: [
+                            { id: 'ds_s4', title: 'SQL تحلیلی پیشرفته (CTEs, Window Functions, Query Optimization)', resource: 'تمرین‌های سایت Mode SQL Tutorial و StrataScratch' },
+                            { id: 'ds_s5', title: 'ابزارهای هوش تجاری (Power BI یا Metabase / Apache Superset)', resource: 'مستندات رسمی Microsoft Power BI / Apache Superset' },
+                            { id: 'ds_s6', title: 'مبانی پایگاه‌داده‌های NoSQL (MongoDB, ClickHouse) و فرآیندهای ETL', resource: 'مستندات رسمی ClickHouse و MongoDB' }
+                        ],
+                        projects: [
+                            { id: 'ds_p3', title: 'طراحی انبار داده و داشبورد هوش تجاری (BI) برای تحلیل فروش یک فروشگاه زنجیره‌ای', level: 'متوسط' },
+                            { id: 'ds_p4', title: 'بخش‌بندی مشتریان (Customer Segmentation) با الگوریتم RFM و خوشه‌بندی K-Means', level: 'پیشرفته' }
+                        ]
+                    },
+                    {
+                        phaseNum: 3,
+                        title: 'فاز سوم: پردازش کلان‌داده (Big Data) و خطوط لوله خودکار',
+                        duration: 'ترم ۷ تا ۸ و بازار کار • مقیاس کلان',
+                        goal: 'پردازش توزیع‌شده داده‌های ترابایتی و خودکارسازی جریان‌های داده (Data Pipelines)',
+                        courses: [
+                            { id: 'ds_c7', name: 'سیستم‌های توزیع‌شده و رایانش ابری', reason: 'درک معماری پردازش موازی روی کلاسترها (مفهوم MapReduce و تحمل خطا).' },
+                            { id: 'ds_c8', name: 'بازیابی اطلاعات و جستجوی وب (اختیاری)', reason: 'پردازش داده‌های متنی حجیم و موتورهای نمایه‌سازی مانند Elasticsearch.' }
+                        ],
+                        skills: [
+                            { id: 'ds_s7', title: 'پردازش توزیع‌شده کلان‌داده با Apache Spark (PySpark)', resource: 'کتاب Learning Spark + مستندات رسمی Apache Spark' },
+                            { id: 'ds_s8', title: 'ارکستراسیون و خودکارسازی پایپ‌لاین‌های داده با Apache Airflow و dbt', resource: 'مستندات رسمی Apache Airflow و dbt Labs' },
+                            { id: 'ds_s9', title: 'جریان داده بلادرنگ با Apache Kafka و ذخیره‌سازی ستونی (Parquet)', resource: 'مستندات رسمی Apache Kafka' }
+                        ],
+                        projects: [
+                            { id: 'ds_p5', title: 'ساخت یک پایپ‌لاین ETL خودکار با Airflow که روزانه داده‌ها را استخراج، تبدیل و در انبار داده ذخیره می‌کند', level: 'رزومه‌ساز' },
+                            { id: 'ds_p6', title: 'تحلیل بلادرنگ رویدادهای کلیک کاربران با Kafka و PySpark', level: 'صنعتی' }
+                        ]
+                    }
+                ]
+            },
+
+            devops: {
+                id: 'devops',
+                title: 'مهندسی نرم‌افزار و دواپس',
+                enTitle: 'Software Engineering & DevOps',
+                icon: 'server-cog',
+                shortDesc: 'معماری نرم‌افزار، کانتینرسازی (Docker & Kubernetes)، خودکارسازی CI/CD و زیرساخت ابری.',
+                summary: 'این مسیر برای کسانی است که به معماری سیستم‌های بزرگ، پایداری سرویس‌ها، اتوماسیون فرآیندهای توسعه و استقرار و مدیریت زیرساخت‌های ابری علاقه‌مندند.',
+                phases: [
+                    {
+                        phaseNum: 1,
+                        title: 'فاز اول: تسلط بر لینوکس، شبکه و اصول مهندسی کد',
+                        duration: 'ترم ۱ تا ۳ • پایه‌های سیستمی',
+                        goal: 'آشنایی عمیق با سیستم‌عامل لینوکس، ابزارهای کنترل نسخه و اسکریپت‌نویسی',
+                        courses: [
+                            { id: 'dev_c1', name: 'مبانی برنامه‌نویسی و برنامه‌سازی پیشرفته', reason: 'توانایی خواندن کد تیم‌های توسعه، نوشتن ابزارهای اتوماسیون و درک وابستگی‌های نرم‌افزاری.' },
+                            { id: 'dev_c2', name: 'کارگاه کامپیوتر', reason: 'آشنایی با نصب سیستم‌عامل‌ها، ماشین‌های مجازی (VirtualBox/VMware) و ابزارهای پایه.' },
+                            { id: 'dev_c3', name: 'ساختمان داده‌ها و طراحی الگوریتم', reason: 'درک رفتار حافظه و عملکرد نرم‌افزار هنگام افزایش بار ترافیک.' }
+                        ],
+                        skills: [
+                            { id: 'dev_s1', title: 'مدیریت سیستم لینوکس (Ubuntu/Debian)، مدیریت سرویس‌ها (Systemd) و Bash Scripting', resource: 'دوره Linux Foundation (LFS101) + سایت Linux Journey' },
+                            { id: 'dev_s2', title: 'تسلط پیشرفته بر Git (Branching Strategies, Rebase, Merge Conflicts)', resource: 'سایت آموزشی Learn Git Branching' },
+                            { id: 'dev_s3', title: 'مبانی شبکه، DNS، پروتکل HTTP/HTTPS، گواهی‌های SSL/TLS و فایروال‌ها', resource: 'راهنمای DevOps Roadmap (roadmap.sh/devops)' }
+                        ],
+                        projects: [
+                            { id: 'dev_p1', title: 'راه‌اندازی یک سرور لینوکسی، پیکربندی SSH امن، فایروال UFW و میزبانی یک سایت استاتیک', level: 'پایه' },
+                            { id: 'dev_p2', title: 'نوشتن اسکریپت Bash برای بکاپ‌گیری خودکار و بررسی سلامت سرویس‌ها (Health Check)', level: 'متوسط' }
+                        ]
+                    },
+                    {
+                        phaseNum: 2,
+                        title: 'فاز دوم: کانتینرسازی، CI/CD و معماری نرم‌افزار',
+                        duration: 'ترم ۴ تا ۶ • اتوماسیون و استقرار',
+                        goal: 'تسلط بر Docker، ساخت پایپ‌لاین‌های یکپارچه‌سازی و استقرار مداوم و اصول طراحی نرم‌افزار',
+                        courses: [
+                            { id: 'dev_c4', name: 'سیستم‌های عامل و آزمایشگاه سیستم‌عامل', reason: 'درک عمیق مفاهیم پایه کانتینرها (Namespaces, Cgroups)، مدیریت پردازش‌ها و سیستم فایل.' },
+                            { id: 'dev_c5', name: 'مهندسی نرم‌افزار ۱ و ۲', reason: 'اصول چرخه حیات نرم‌افزار (SDLC)، تست‌نویسی خودکار، الگوهای طراحی و معماری میکروسرویس.' },
+                            { id: 'dev_c6', name: 'شبکه‌های کامپیوتری و پایگاه داده‌ها', reason: 'پیکربندی شبکه‌های بین کانتینری، Load Balancing و مدیریت بکاپ و رپلیکیشن دیتابیس‌ها.' }
+                        ],
+                        skills: [
+                            { id: 'dev_s4', title: 'تسلط بر Docker و Docker Compose (نوشتن Dockerfile بهینه و Multi-stage builds)', resource: 'مستندات رسمی Docker Docs' },
+                            { id: 'dev_s5', title: 'ساخت پایپ‌لاین‌های CI/CD با GitHub Actions یا GitLab CI', resource: 'مستندات رسمی GitLab CI/CD و GitHub Actions' },
+                            { id: 'dev_s6', title: 'وب‌سرور و Reverse Proxy با Nginx و مدیریت ترافیک', resource: 'مستندات رسمی Nginx' }
+                        ],
+                        projects: [
+                            { id: 'dev_p3', title: 'داکرایز کردن یک برنامه کامل سه‌لایه (Frontend + Backend + Database) با Docker Compose و Nginx', level: 'متوسط' },
+                            { id: 'dev_p4', title: 'راه‌اندازی پایپ‌لاین CI/CD کامل برای اجرای خودکار تست‌ها و استقرار روی سرور پس از هر Push', level: 'پیشرفته' }
+                        ]
+                    },
+                    {
+                        phaseNum: 3,
+                        title: 'فاز سوم: ارکستراسیون (Kubernetes)، زیرساخت به عنوان کد و مانیتورینگ',
+                        duration: 'ترم ۷ تا ۸ و بازار کار • مهندسی زیرساخت ابری',
+                        goal: 'مدیریت کلاسترهای مقیاس‌پذیر، اتوماسیون زیرساخت با Terraform و مشاهده‌پذیری سیستم‌ها',
+                        courses: [
+                            { id: 'dev_c7', name: 'سیستم‌های توزیع‌شده و رایانش ابری', reason: 'فهم دقیق اجماع در سیستم‌های توزیع‌شده، مقیاس‌پذیری افقی و تحمل خطا در کلاسترها.' },
+                            { id: 'dev_c8', name: 'امنیت شبکه (DevSecOps)', reason: 'اسکن آسیب‌پذیری ایمیج‌های داکر، مدیریت Secretها و ایمن‌سازی کلاستر.' }
+                        ],
+                        skills: [
+                            { id: 'dev_s7', title: 'ارکستراسیون کانتینرها با Kubernetes (Pods, Deployments, Services, Helm)', resource: 'مستندات رسمی Kubernetes.io + دوره KodeKloud' },
+                            { id: 'dev_s8', title: 'زیرساخت به عنوان کد (IaC) با Terraform و مدیریت پیکربندی با Ansible', resource: 'مستندات رسمی HashiCorp Terraform و Ansible' },
+                            { id: 'dev_s9', title: 'مانیتورینگ و مشاهده‌پذیری (Observability) با Prometheus، Grafana و Loki', resource: 'مستندات رسمی Prometheus و Grafana' }
+                        ],
+                        projects: [
+                            { id: 'dev_p5', title: 'راه‌اندازی استک کامل مانیتورینگ (Prometheus + Grafana) برای پایش لحظه‌ای منابع سرور و کانتینرها', level: 'رزومه‌ساز' },
+                            { id: 'dev_p6', title: 'استقرار یک معماری میکروسرویس روی Kubernetes همراه با اسکریپت‌های خودکارسازی Ansible', level: 'صنعتی' }
+                        ]
+                    }
+                ]
+            },
+
+            embedded: {
+                id: 'embedded',
+                title: 'سیستم‌های نهفته و سخت‌افزار',
+                enTitle: 'Embedded Systems & IoT',
+                icon: 'cpu',
+                shortDesc: 'برنامه‌نویسی میکروکنترلرها، اینترنت اشیا (IoT)، طراحی دیجیتال (FPGA) و سیستم‌های بلادرنگ.',
+                summary: 'پل میان دنیای نرم‌افزار و سخت‌افزار؛ مناسب دانشجویان علاقه‌مند به الکترونیک دیجیتال، سیستم‌های هوشمند اینترنت اشیا، رباتیک و برنامه‌نویسی سطح پایین.',
+                phases: [
+                    {
+                        phaseNum: 1,
+                        title: 'فاز اول: مدارهای منطقی، زبان C و الکترونیک پایه',
+                        duration: 'ترم ۱ تا ۳ • پایه‌های سخت‌افزار و کدنویسی سطح پایین',
+                        goal: 'درک گیت‌های منطقی، معماری پایه پردازنده‌ها و تسلط بر برنامه‌نویسی به زبان C',
+                        courses: [
+                            { id: 'emb_c1', name: 'مبانی برنامه‌نویسی (تمرکز ویژه بر زبان C)', reason: 'زبان اصلی سیستم‌های نهفته؛ تسلط بر عملیات بیتی (Bitwise)، اشاره‌گرها و مدیریت مستقیم حافظه حیاتی است.' },
+                            { id: 'emb_c2', name: 'مدارهای منطقی و آزمایشگاه مدار منطقی', reason: 'فهم گیت‌های منطقی، فلیپ‌فلاپ‌ها، شمارنده‌ها و ماشین‌های حالت متناهی (FSM).' },
+                            { id: 'emb_c3', name: 'مدارهای الکتریکی و الکترونیک', reason: 'توانایی خواندن دیتاشیت قطعات، کار با سنسورها، مقاومت‌ها و درایورها بدون آسیب زدن به سخت‌افزار.' }
+                        ],
+                        skills: [
+                            { id: 'emb_s1', title: 'برنامه‌نویسی سطح پایین به زبان C (Bit Manipulation, Structs, Volatile)', resource: 'کتاب The C Programming Language (K&R)' },
+                            { id: 'emb_s2', title: 'شروع کار با بردهای میکروکنترلری (Arduino / AVR) و پروتکل‌های پایه (UART, I2C, SPI)', resource: 'مستندات رسمی Arduino و دیتاشیت میکروکنترلر ATmega328P' },
+                            { id: 'emb_s3', title: 'طراحی مدار و شبیه‌سازی با نرم‌افزارهایی مانند Proteus یا Altium Designer', resource: 'آموزش‌های طراحی PCB با KiCad / Altium' }
+                        ],
+                        projects: [
+                            { id: 'emb_p1', title: 'ساخت سیستم پایش دما و رطوبت محیط با نمایشگر LCD و هشدار صوتی', level: 'پایه' },
+                            { id: 'emb_p2', title: 'پیاده‌سازی ارتباط دو میکروکنترلر از طریق پروتکل‌های UART و I2C', level: 'متوسط' }
+                        ]
+                    },
+                    {
+                        phaseNum: 2,
+                        title: 'فاز دوم: معماری ARM، سیستم‌های نهفته و اینترنت اشیا (IoT)',
+                        duration: 'ترم ۴ تا ۶ • پردازنده‌های مدرن و اتصال',
+                        goal: 'مهاجرت به میکروکنترلرهای قدرتمند ARM (STM32) و اتصال دستگاه‌ها به شبکه (ESP32)',
+                        courses: [
+                            { id: 'emb_c4', name: 'معماری کامپیوتر و ریزپردازنده و زبان اسمبلی', reason: 'مهم‌ترین دروس تخصصی این مسیر؛ درک وقفه‌ها (Interrupts)، تایمرها، DMA و معماری پردازنده‌ها.' },
+                            { id: 'emb_c5', name: 'سیستم‌های عامل', reason: 'درک زمان‌بندی وظایف (Scheduling)، سمافورها و جلوگیری از بن‌بست در سیستم‌های هم‌روند.' },
+                            { id: 'emb_c6', name: 'شبکه‌های کامپیوتری', reason: 'پیاده‌سازی ارتباطات بی‌سیم، Wi-Fi و پروتکل‌های سبک اینترنت اشیا.' }
+                        ],
+                        skills: [
+                            { id: 'emb_s4', title: 'برنامه‌نویسی میکروکنترلرهای ARM Cortex-M (خانواده STM32) با STM32CubeIDE', resource: 'کتاب Mastering STM32 + مستندات STMicroelectronics' },
+                            { id: 'emb_s5', title: 'توسعه پروژه‌های اینترنت اشیا با ESP32 (ESP-IDF / MicroPython) و پروتکل MQTT', resource: 'مستندات رسمی Espressif ESP-IDF و پروتکل MQTT' },
+                            { id: 'emb_s6', title: 'طراحی دیجیتال با زبان توصیف سخت‌افزار Verilog / VHDL روی FPGA', resource: 'سایت آموزشی HDLBits برای تمرین Verilog' }
+                        ],
+                        projects: [
+                            { id: 'emb_p3', title: 'سیستم کنترل هوشمند روشنایی و مصرف انرژی منزل از طریق اپلیکیشن موبایل و بروکر MQTT', level: 'متوسط' },
+                            { id: 'emb_p4', title: 'طراحی و پیاده‌سازی یک پردازنده ساده یا کنترلر VGA روی برد FPGA با Verilog', level: 'پیشرفته' }
+                        ]
+                    },
+                    {
+                        phaseNum: 3,
+                        title: 'فاز سوم: سیستم‌عامل‌های بلادرنگ (RTOS) و لینوکس نهفته',
+                        duration: 'ترم ۷ تا ۸ و بازار کار • سیستم‌های پیچیده صنعتی',
+                        goal: 'طراحی سیستم‌های نهفته چندوظیفه‌ای با FreeRTOS و اجرای لینوکس سفارشی روی بردهای ARM',
+                        courses: [
+                            { id: 'emb_c7', name: 'سیستم‌های نهفته و بلادرنگ (Embedded & Real-Time Systems)', reason: 'تضمین پاسخ‌گویی به موقع سیستم در کاربردهای حساس پزشکی، خودرویی و صنعتی.' },
+                            { id: 'emb_c8', name: 'مهندسی نرم‌افزار', reason: 'تست سخت‌افزار در حلقه (HIL) و نوشتن کدهای قابل نگهداری و ماژولار.' }
+                        ],
+                        skills: [
+                            { id: 'emb_s7', title: 'تسلط بر سیستم‌عامل بلادرنگ FreeRTOS (Tasks, Queues, Mutexes, Semaphores)', resource: 'کتاب رسمی Mastering the FreeRTOS Real Time Kernel' },
+                            { id: 'emb_s8', title: 'لینوکس نهفته (Embedded Linux) روی Raspberry Pi و ساخت توزیع سفارشی با Yocto / Buildroot', resource: 'دوره Embedded Linux سایت Bootlin' },
+                            { id: 'emb_s9', title: 'دیباگینگ سخت‌افزاری پیشرفته با Logic Analyzer، اسیلوسکوپ و پروتکل JTAG/SWD', resource: 'راهنمای کاربردی ابزارهای تحلیل سیگنال' }
+                        ],
+                        projects: [
+                            { id: 'emb_p5', title: 'طراحی سیستم جمع‌آوری داده صنعتی (Data Logger) چندوظیفه‌ای مبتنی بر STM32 و FreeRTOS', level: 'رزومه‌ساز' },
+                            { id: 'emb_p6', title: 'ساخت یک گیت‌وی اینترنت اشیا (IoT Gateway) مبتنی بر لینوکس نهفته با قابلیت به‌روزرسانی از راه دور (OTA)', level: 'صنعتی' }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        // وضعیت فعلی برنامه
+        let currentTrackId = 'ai';
+        let currentLevelId = 'beginner';
+        let completedItems = {}; // فرمت: { "ai_c1": true, ... }
+
+        /**
+         * =========================================================================
+         * راه‌اندازی اولیه و بارگذاری وضعیت ذخیره شده
+         * =========================================================================
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProgressFromStorage();
+            renderWizardCards();
+            renderRoadmap();
+            lucide.createIcons();
+        });
+
+        function toPersianDigits(num) {
+            if (num === null || num === undefined) return '';
+            const persian = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+            return num.toString().replace(/\d/g, x => persian[x]);
+        }
+
+        function loadProgressFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    completedItems = parsed.completedItems || {};
+                    if (parsed.lastTrack && ROADMAP_DATABASE[parsed.lastTrack]) {
+                        currentTrackId = parsed.lastTrack;
+                    }
+                    if (parsed.lastLevel && LEVELS_DATA.some(l => l.id === parsed.lastLevel)) {
+                        currentLevelId = parsed.lastLevel;
+                    }
+                }
+            } catch (e) {
+                console.error('خطا در خواندن اطلاعات ذخیره شده:', e);
+                completedItems = {};
+            }
+        }
+
+        function saveProgressToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    completedItems,
+                    lastTrack: currentTrackId,
+                    lastLevel: currentLevelId
+                }));
+            } catch (e) {
+                console.error('خطا در ذخیره‌سازی اطلاعات:', e);
+            }
+        }
+
+        /**
+         * =========================================================================
+         * رندر کارت‌های انتخاب گرایش و سطح در ویزارد
+         * =========================================================================
+         */
+        function renderWizardCards() {
+            const tracksGrid = document.getElementById('tracksGrid');
+            const levelsGrid = document.getElementById('levelsGrid');
+
+            // 1. رندر ۸ گرایش تخصصی
+            tracksGrid.innerHTML = Object.values(ROADMAP_DATABASE).map(track => {
+                const isSelected = track.id === currentTrackId;
+                return `
+                    <button type="button" onclick="selectTrack('${track.id}')"
+                        class="text-right p-4 rounded-2xl border transition-all duration-200 flex flex-col justify-between gap-3 cursor-pointer ${
+                            isSelected
+                                ? 'bg-navy-900 dark:bg-teal-950/90 text-white border-navy-900 dark:border-teal-500 shadow-selected ring-2 ring-teal-500/40'
+                                : 'bg-slate-50/70 dark:bg-navy-950/60 hover:bg-white dark:hover:bg-navy-800/80 text-navy-900 dark:text-slate-100 border-slate-200/90 dark:border-navy-800 hover:border-navy-300 dark:hover:border-navy-600 shadow-2xs'
+                        }">
+                        <div class="flex items-start justify-between gap-2 w-full">
+                            <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                                isSelected
+                                    ? 'bg-navy-800 dark:bg-teal-900/80 text-teal-300 border border-navy-700 dark:border-teal-700'
+                                    : 'bg-white dark:bg-navy-900 text-navy-800 dark:text-teal-300 border border-slate-200/80 dark:border-navy-700'
+                            }">
+                                <i data-lucide="${track.icon}" class="w-5 h-5"></i>
+                            </div>
+                            <span class="w-5 h-5 rounded-full flex items-center justify-center border ${
+                                isSelected
+                                    ? 'border-teal-400 bg-teal-500 text-white'
+                                    : 'border-slate-300 dark:border-navy-600 bg-white dark:bg-navy-900'
+                            }">
+                                ${isSelected ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}
+                            </span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm leading-snug">${track.title}</h4>
+                            <span class="text-[10px] font-medium block mt-0.5 ${isSelected ? 'text-teal-300' : 'text-slate-400 dark:text-navy-400'}" dir="ltr">${track.enTitle}</span>
+                            <p class="text-[11px] mt-2 leading-relaxed line-clamp-2 ${isSelected ? 'text-navy-200 dark:text-teal-100/80' : 'text-slate-600 dark:text-navy-300'}">
+                                ${track.shortDesc}
+                            </p>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            // 2. رندر ۳ سطح دانشجو
+            levelsGrid.innerHTML = LEVELS_DATA.map(lvl => {
+                const isSelected = lvl.id === currentLevelId;
+                return `
+                    <button type="button" onclick="selectLevel('${lvl.id}')"
+                        class="text-right p-4 rounded-2xl border transition-all duration-200 flex items-start gap-3.5 cursor-pointer ${
+                            isSelected
+                                ? 'bg-teal-50/80 dark:bg-teal-950/50 border-teal-600 dark:border-teal-500 ring-2 ring-teal-500/20 shadow-xs'
+                                : 'bg-slate-50/60 dark:bg-navy-950/60 hover:bg-white dark:hover:bg-navy-800/70 border-slate-200/90 dark:border-navy-800 hover:border-slate-300 dark:hover:border-navy-600'
+                        }">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 mt-0.5 ${
+                            isSelected
+                                ? 'bg-teal-700 dark:bg-teal-600 text-white'
+                                : 'bg-white dark:bg-navy-900 text-navy-700 dark:text-navy-200 border border-slate-200 dark:border-navy-700'
+                        }">
+                            <i data-lucide="${lvl.icon}" class="w-5 h-5"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between gap-2">
+                                <h4 class="font-bold text-sm text-navy-900 dark:text-white">${lvl.title}</h4>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${
+                                    isSelected
+                                        ? 'bg-teal-700 dark:bg-teal-600 text-white'
+                                        : 'bg-slate-200/70 dark:bg-navy-800 text-slate-600 dark:text-navy-300'
+                                }">${lvl.badge}</span>
+                            </div>
+                            <p class="text-[11px] font-semibold text-teal-800 dark:text-teal-300 mt-0.5">${lvl.subtitle}</p>
+                            <p class="text-[11px] text-slate-600 dark:text-navy-300 mt-1.5 leading-relaxed">${lvl.description}</p>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            // به‌روزرسانی بج گرایش انتخابی
+            const activeTrack = ROADMAP_DATABASE[currentTrackId];
+            document.getElementById('selectedTrackBadge').textContent = activeTrack.title;
+        }
+
+        function selectTrack(trackId) {
+            currentTrackId = trackId;
+            saveProgressToStorage();
+            renderWizardCards();
+            renderRoadmap();
+            lucide.createIcons();
+        }
+
+        function selectLevel(levelId) {
+            currentLevelId = levelId;
+            saveProgressToStorage();
+            renderWizardCards();
+            renderRoadmap();
+            lucide.createIcons();
+        }
+
+        function generateAndScrollToRoadmap() {
+            renderRoadmap();
+            lucide.createIcons();
+            scrollToRoadmap();
+            showToast('نقشه راه شخصی‌سازی‌شده شما آماده شد!');
+        }
+
+        function scrollToRoadmap() {
+            const target = document.getElementById('roadmapOutputSection');
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        /**
+         * =========================================================================
+         * رندر نقشه راه شخصی‌سازی‌شده (بر اساس گرایش + سطح + فیلتر جستجو)
+         * =========================================================================
+         */
+        function renderRoadmap() {
+            const track = ROADMAP_DATABASE[currentTrackId];
+            const level = LEVELS_DATA.find(l => l.id === currentLevelId);
+
+            // به‌روزرسانی هدر نقشه راه و هدر چاپی
+            document.getElementById('roadmapMainTitle').textContent = `مسیر ${track.title}`;
+            document.getElementById('roadmapSummaryDesc').textContent = track.summary;
+            document.getElementById('roadmapLevelBadge').textContent = `سطح: ${level.title}`;
+            document.getElementById('roadmapTrackIconBox').innerHTML = `<i data-lucide="${track.icon}" class="w-6 h-6"></i>`;
+
+            document.getElementById('printTrackTitle').textContent = track.title;
+            document.getElementById('printLevelTitle').textContent = level.title;
+
+            // بنر توضیح شخصی‌سازی بر اساس سطح دانشجو
+            const adaptBanner = document.getElementById('levelAdaptationBanner');
+            const adaptText = document.getElementById('levelAdaptationText');
+            if (currentLevelId === 'beginner') {
+                adaptBanner.classList.add('hidden');
+            } else if (currentLevelId === 'intermediate') {
+                adaptBanner.classList.remove('hidden');
+                adaptText.innerHTML = `<strong class="dark:text-white">شخصی‌سازی برای سطح «آشنا به مبانی»:</strong> فاز اول (پایه‌سازی) در وضعیت فشرده/مروری نمایش داده شده است تا سریع‌تر روی <strong class="dark:text-teal-300">فاز دوم (مهارت‌های تخصصی)</strong> و پروژه‌های کاربردی تمرکز کنید. در صورت تسلط بر مباحث فاز اول، می‌توانید آن‌ها را تیک بزنید.`;
+            } else if (currentLevelId === 'advanced') {
+                adaptBanner.classList.remove('hidden');
+                adaptText.innerHTML = `<strong class="dark:text-white">شخصی‌سازی برای سطح «پیشرفته»:</strong> فازهای اول و دوم به‌عنوان پیش‌نیازهای گذرانده‌شده در حالت فشرده قرار گرفته‌اند و تمرکز اصلی نقشه راه روی <strong class="dark:text-teal-300">فاز سوم (معماری پیشرفته، مقیاس‌پذیری و ورود به بازار کار)</strong> تنظیم شده است.`;
+            }
+
+            // دریافت مقادیر جستجو و فیلتر دسته‌بندی
+            const searchQuery = (document.getElementById('roadmapSearchInput').value || '').trim().toLowerCase();
+            const categoryFilter = document.getElementById('roadmapCategoryFilter').value;
+
+            const timelineContainer = document.getElementById('timelineContainer');
+            let renderedPhasesCount = 0;
+
+            timelineContainer.innerHTML = track.phases.map(phase => {
+                // تشخیص اینکه آیا این فاز برای سطح انتخابی دانشجو "فشرده/مروری" محسوب می‌شود یا "تمرکز اصلی"
+                const isCondensedPhase =
+                    (currentLevelId === 'intermediate' && phase.phaseNum === 1) ||
+                    (currentLevelId === 'advanced' && (phase.phaseNum === 1 || phase.phaseNum === 2));
+
+                const isPrimaryFocusPhase =
+                    (currentLevelId === 'beginner' && phase.phaseNum === 1) ||
+                    (currentLevelId === 'intermediate' && phase.phaseNum === 2) ||
+                    (currentLevelId === 'advanced' && phase.phaseNum === 3);
+
+                // فیلتر کردن آیتم‌های هر بخش بر اساس جستجو
+                const filteredCourses = (categoryFilter === 'all' || categoryFilter === 'courses')
+                    ? phase.courses.filter(c => !searchQuery || c.name.toLowerCase().includes(searchQuery) || c.reason.toLowerCase().includes(searchQuery))
+                    : [];
+
+                const filteredSkills = (categoryFilter === 'all' || categoryFilter === 'skills')
+                    ? phase.skills.filter(s => !searchQuery || s.title.toLowerCase().includes(searchQuery) || s.resource.toLowerCase().includes(searchQuery))
+                    : [];
+
+                const filteredProjects = (categoryFilter === 'all' || categoryFilter === 'projects')
+                    ? phase.projects.filter(p => !searchQuery || p.title.toLowerCase().includes(searchQuery) || p.level.toLowerCase().includes(searchQuery))
+                    : [];
+
+                // اگر در حالت جستجو هیچ آیتمی در این فاز مطابقت نداشت، کل فاز نمایش داده نشود
+                if (filteredCourses.length === 0 && filteredSkills.length === 0 && filteredProjects.length === 0) {
+                    return '';
+                }
+
+                renderedPhasesCount++;
+
+                // محاسبه پیشرفت اختصاصی همین فاز
+                const allPhaseItemIds = [
+                    ...phase.courses.map(c => c.id),
+                    ...phase.skills.map(s => s.id),
+                    ...phase.projects.map(p => p.id)
+                ];
+                const phaseCompletedCount = allPhaseItemIds.filter(id => completedItems[id]).length;
+                const isPhaseDone = phaseCompletedCount === allPhaseItemIds.length && allPhaseItemIds.length > 0;
+
+                return `
+                    <div class="timeline-item relative pr-9 sm:pr-11 animate-reveal">
+                        <!-- خط عمودی و دایره شماره فاز -->
+                        <div class="timeline-line">
+                            <div class="absolute right-0 top-1.5 w-9 h-9 rounded-xl flex items-center justify-center font-extrabold text-sm z-10 shadow-xs transition-colors ${
+                                isPhaseDone
+                                    ? 'bg-emerald-600 text-white'
+                                    : isPrimaryFocusPhase
+                                        ? 'bg-teal-700 dark:bg-teal-600 text-white ring-4 ring-teal-100 dark:ring-teal-900/70'
+                                        : 'bg-navy-900 dark:bg-navy-800 border border-transparent dark:border-navy-600 text-white'
+                            }">
+                                ${isPhaseDone ? '<i data-lucide="check" class="w-5 h-5"></i>' : toPersianDigits(phase.phaseNum)}
+                            </div>
+                        </div>
+
+                        <!-- کارت اصلی فاز -->
+                        <div class="roadmap-card bg-white dark:bg-navy-900/85 rounded-2xl border transition-all overflow-hidden ${
+                            isPrimaryFocusPhase
+                                ? 'border-teal-500/70 dark:border-teal-500/70 shadow-soft'
+                                : isCondensedPhase
+                                    ? 'border-slate-200/80 dark:border-navy-800 bg-slate-50/40 dark:bg-navy-900/55'
+                                    : 'border-slate-200/90 dark:border-navy-800 shadow-card'
+                        }">
+                            <!-- هدر فاز -->
+                            <div class="px-5 py-4 border-b border-slate-100 dark:border-navy-800 flex flex-wrap items-center justify-between gap-3 ${
+                                isPrimaryFocusPhase ? 'bg-teal-50/40 dark:bg-teal-950/35' : 'bg-slate-50/60 dark:bg-navy-950/50'
+                            }">
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <h3 class="text-base sm:text-lg font-extrabold text-navy-900 dark:text-white">${phase.title}</h3>
+                                        ${isPrimaryFocusPhase ? `
+                                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-teal-700 dark:bg-teal-600 text-white">
+                                                <i data-lucide="star" class="w-3 h-3"></i>
+                                                نقطه تمرکز فعلی شما
+                                            </span>
+                                        ` : ''}
+                                        ${isCondensedPhase ? `
+                                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-200/80 dark:bg-navy-800 text-slate-700 dark:text-navy-300">
+                                                مرور / پیش‌نیاز سطح شما
+                                            </span>
+                                        ` : ''}
+                                    </div>
+                                    <p class="text-xs text-slate-500 dark:text-navy-300 mt-1">
+                                        <span class="font-semibold text-navy-700 dark:text-teal-300">${phase.duration}</span> • هدف: ${phase.goal}
+                                    </p>
+                                </div>
+
+                                <div class="flex items-center gap-2 text-xs font-semibold">
+                                    <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-700 text-navy-800 dark:text-navy-200">
+                                        تکمیل فاز: ${toPersianDigits(phaseCompletedCount)} از ${toPersianDigits(allPhaseItemIds.length)}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- بدنه سه‌ستونه فاز: دروس دانشگاهی | مهارت‌ها و منابع | پروژه‌های عملی -->
+                            <div class="p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-3 gap-4">
+                                
+                                <!-- ستون ۱: درس‌های مرتبط دانشکده -->
+                                ${filteredCourses.length > 0 ? `
+                                    <div class="bg-navy-50/50 dark:bg-navy-950/60 rounded-2xl p-4 border border-navy-100/80 dark:border-navy-800/90 flex flex-col justify-between space-y-3">
+                                        <div class="space-y-3">
+                                            <div class="flex items-center gap-2 text-navy-900 dark:text-white border-b border-navy-100 dark:border-navy-800 pb-2.5">
+                                                <span class="w-7 h-7 rounded-lg bg-navy-900 dark:bg-navy-700 text-white flex items-center justify-center shrink-0">
+                                                    <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                                                </span>
+                                                <div>
+                                                    <h4 class="text-xs sm:text-sm font-bold">درس‌های مرتبط دانشکده</h4>
+                                                    <span class="text-[10px] text-navy-600 dark:text-navy-300 block">چارت مهندسی کامپیوتر</span>
+                                                </div>
+                                            </div>
+
+                                            <ul class="space-y-2.5">
+                                                ${filteredCourses.map(course => {
+                                                    const checked = !!completedItems[course.id];
+                                                    return `
+                                                        <li class="p-3 rounded-xl border transition-all ${
+                                                            checked
+                                                                ? 'border-emerald-300 dark:border-emerald-700/70 bg-emerald-50/20 dark:bg-emerald-950/25'
+                                                                : 'bg-white dark:bg-navy-900/90 border-slate-200/80 dark:border-navy-800'
+                                                        }">
+                                                            <label class="flex items-start gap-2.5 cursor-pointer select-none">
+                                                                <input type="checkbox" class="custom-checkbox mt-0.5" ${checked ? 'checked' : ''} onchange="toggleItemCompletion('${course.id}')">
+                                                                <div class="flex-1 min-w-0">
+                                                                    <span class="text-xs font-bold block transition-colors ${checked ? 'line-through text-slate-400 dark:text-navy-500' : 'text-navy-900 dark:text-slate-100'}">
+                                                                        ${course.name}
+                                                                    </span>
+                                                                    <p class="text-[11px] text-slate-600 dark:text-navy-300 mt-1 leading-relaxed">
+                                                                        ${course.reason}
+                                                                    </p>
+                                                                </div>
+                                                            </label>
+                                                        </li>
+                                                    `;
+                                                }).join('')}
+                                            </ul>
+                                        </div>
+                                    </div>
+                                ` : ''}
+
+                                <!-- ستون ۲: منابع و مهارت‌های کلیدی -->
+                                ${filteredSkills.length > 0 ? `
+                                    <div class="bg-teal-50/40 dark:bg-teal-950/25 rounded-2xl p-4 border border-teal-100/90 dark:border-teal-900/60 flex flex-col justify-between space-y-3">
+                                        <div class="space-y-3">
+                                            <div class="flex items-center gap-2 text-teal-950 dark:text-teal-200 border-b border-teal-100 dark:border-teal-900/60 pb-2.5">
+                                                <span class="w-7 h-7 rounded-lg bg-teal-700 dark:bg-teal-600 text-white flex items-center justify-center shrink-0">
+                                                    <i data-lucide="book-open-check" class="w-4 h-4"></i>
+                                                </span>
+                                                <div>
+                                                    <h4 class="text-xs sm:text-sm font-bold">منابع و مهارت‌های کلیدی</h4>
+                                                    <span class="text-[10px] text-teal-700 dark:text-teal-400 block">ابزارها و دوره‌های مرجع</span>
+                                                </div>
+                                            </div>
+
+                                            <ul class="space-y-2.5">
+                                                ${filteredSkills.map(skill => {
+                                                    const checked = !!completedItems[skill.id];
+                                                    return `
+                                                        <li class="p-3 rounded-xl border transition-all ${
+                                                            checked
+                                                                ? 'border-emerald-300 dark:border-emerald-700/70 bg-emerald-50/20 dark:bg-emerald-950/25'
+                                                                : 'bg-white dark:bg-navy-900/90 border-slate-200/80 dark:border-navy-800'
+                                                        }">
+                                                            <label class="flex items-start gap-2.5 cursor-pointer select-none">
+                                                                <input type="checkbox" class="custom-checkbox mt-0.5" ${checked ? 'checked' : ''} onchange="toggleItemCompletion('${skill.id}')">
+                                                                <div class="flex-1 min-w-0">
+                                                                    <span class="text-xs font-bold block transition-colors ${checked ? 'line-through text-slate-400 dark:text-navy-500' : 'text-navy-900 dark:text-slate-100'}">
+                                                                        ${skill.title}
+                                                                    </span>
+                                                                    <div class="mt-1.5 inline-flex items-center gap-1 text-[10px] font-medium text-teal-800 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/80 px-2 py-0.5 rounded-md border border-teal-100 dark:border-teal-800/70">
+                                                                        <i data-lucide="bookmark" class="w-3 h-3 shrink-0"></i>
+                                                                        <span>${skill.resource}</span>
+                                                                    </div>
+                                                                </div>
+                                                            </label>
+                                                        </li>
+                                                    `;
+                                                }).join('')}
+                                            </ul>
+                                        </div>
+                                    </div>
+                                ` : ''}
+
+                                <!-- ستون ۳: پروژه‌های پیشنهادی عملی -->
+                                ${filteredProjects.length > 0 ? `
+                                    <div class="bg-emerald-50/40 dark:bg-emerald-950/25 rounded-2xl p-4 border border-emerald-100/90 dark:border-emerald-900/60 flex flex-col justify-between space-y-3">
+                                        <div class="space-y-3">
+                                            <div class="flex items-center gap-2 text-emerald-950 dark:text-emerald-200 border-b border-emerald-100 dark:border-emerald-900/60 pb-2.5">
+                                                <span class="w-7 h-7 rounded-lg bg-emerald-700 dark:bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                                                    <i data-lucide="code-2" class="w-4 h-4"></i>
+                                                </span>
+                                                <div>
+                                                    <h4 class="text-xs sm:text-sm font-bold">پروژه‌های پیشنهادی عملی</h4>
+                                                    <span class="text-[10px] text-emerald-700 dark:text-emerald-400 block">ایده‌های رزومه‌ساز برای گیت‌هاب</span>
+                                                </div>
+                                            </div>
+
+                                            <ul class="space-y-2.5">
+                                                ${filteredProjects.map(proj => {
+                                                    const checked = !!completedItems[proj.id];
+                                                    return `
+                                                        <li class="p-3 rounded-xl border transition-all ${
+                                                            checked
+                                                                ? 'border-emerald-300 dark:border-emerald-700/70 bg-emerald-50/20 dark:bg-emerald-950/25'
+                                                                : 'bg-white dark:bg-navy-900/90 border-slate-200/80 dark:border-navy-800'
+                                                        }">
+                                                            <label class="flex items-start gap-2.5 cursor-pointer select-none">
+                                                                <input type="checkbox" class="custom-checkbox mt-0.5" ${checked ? 'checked' : ''} onchange="toggleItemCompletion('${proj.id}')">
+                                                                <div class="flex-1 min-w-0">
+                                                                    <div class="flex items-center justify-between gap-1 mb-1">
+                                                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100/80 dark:bg-emerald-950/90 text-emerald-900 dark:text-emerald-300 border border-transparent dark:border-emerald-800/60">
+                                                                            سطح: ${proj.level}
+                                                                        </span>
+                                                                    </div>
+                                                                    <span class="text-xs font-bold block leading-relaxed transition-colors ${checked ? 'line-through text-slate-400 dark:text-navy-500' : 'text-navy-900 dark:text-slate-100'}">
+                                                                        ${proj.title}
+                                                                    </span>
+                                                                </div>
+                                                            </label>
+                                                        </li>
+                                                    `;
+                                                }).join('')}
+                                            </ul>
+                                        </div>
+                                    </div>
+                                ` : ''}
+
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // مدیریت نمایش پیام عدم وجود نتیجه در جستجو
+            const emptyState = document.getElementById('emptySearchState');
+            if (renderedPhasesCount === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            updateOverallProgressUI();
+            lucide.createIcons();
+        }
+
+        /**
+         * =========================================================================
+         * مدیریت چک‌لیست پیشرفت زنده و به‌روزرسانی Progress Bar
+         * =========================================================================
+         */
+        function toggleItemCompletion(itemId) {
+            if (completedItems[itemId]) {
+                delete completedItems[itemId];
+            } else {
+                completedItems[itemId] = true;
+            }
+            saveProgressToStorage();
+            renderRoadmap();
+            showToast(completedItems[itemId] ? 'مرحله به عنوان تکمیل‌شده ثبت شد.' : 'تیک مرحله برداشته شد.');
+        }
+
+        function updateOverallProgressUI() {
+            const track = ROADMAP_DATABASE[currentTrackId];
+            const allIds = [];
+            track.phases.forEach(p => {
+                p.courses.forEach(c => allIds.push(c.id));
+                p.skills.forEach(s => allIds.push(s.id));
+                p.projects.forEach(pr => allIds.push(pr.id));
+            });
+
+            const total = allIds.length;
+            const done = allIds.filter(id => completedItems[id]).length;
+            const percent = total > 0 ? Math.round((done / total) * 100) : 0;
+
+            document.getElementById('progressCountText').textContent = `${toPersianDigits(done)} از ${toPersianDigits(total)} مورد تکمیل شده`;
+            document.getElementById('progressPercentText').textContent = `${toPersianDigits(percent)}٪`;
+            document.getElementById('roadmapProgressBar').style.width = `${percent}%`;
+            document.getElementById('printProgressText').textContent = `${toPersianDigits(percent)}٪ (${toPersianDigits(done)} از ${toPersianDigits(total)})`;
+        }
+
+        function resetTrackProgress() {
+            const track = ROADMAP_DATABASE[currentTrackId];
+            track.phases.forEach(p => {
+                p.courses.forEach(c => delete completedItems[c.id]);
+                p.skills.forEach(s => delete completedItems[s.id]);
+                p.projects.forEach(pr => delete completedItems[pr.id]);
+            });
+            saveProgressToStorage();
+            renderRoadmap();
+            showToast(`پیشرفت مسیر «${track.title}» بازنشانی شد.`);
+        }
+
+        /**
+         * =========================================================================
+         * فیلتر و جستجوی سریع + نوتیفیکیشن Toast
+         * =========================================================================
+         */
+        function handleSearchFilter() {
+            renderRoadmap();
+        }
+
+        function clearSearchFilter() {
+            document.getElementById('roadmapSearchInput').value = '';
+            document.getElementById('roadmapCategoryFilter').value = 'all';
+            renderRoadmap();
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toastBox');
+            document.getElementById('toastText').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2800);
+        }
+    </script>
+</body>
+</html>
